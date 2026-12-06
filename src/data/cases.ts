@@ -565,6 +565,6 @@ export const FAQ_ITEMS = [
   },
   {
     q: '¿Cómo hago mi consulta?',
-    a: 'Toca «Consultar este caso» en el servicio que necesitas. Se abre WhatsApp con el mensaje casi listo: solo pones tu nombre, tu ciudad y qué pasó. El abogado te responde ese mismo día.',
+    a: 'Toca el servicio que necesitas y responde unas preguntas rápidas (se marcan con un toque). Al terminar se abre WhatsApp con tus respuestas ya escritas, así el abogado entiende tu caso de inmediato y te responde ese mismo día.',
   },
 ];
