@@ -40,7 +40,7 @@ export function App() {
   };
 
   return (
-    <div className="min-h-screen bg-[#F7F6F2] text-[#061830]">
+    <div className="min-h-screen bg-[#F8FAFC] text-[#061830]">
       <Navbar onQuickConsult={scrollToForm} />
 
       <main>

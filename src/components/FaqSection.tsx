@@ -12,8 +12,8 @@ export function FaqSection() {
     >
       <div className="mx-auto max-w-[920px] px-5 sm:px-8">
         <div className="flex items-center gap-3">
-          <span className="h-[1px] w-8 bg-[#C59624]" />
-          <span className="font-mono-eyebrow text-[11px] font-medium tracking-[0.2em] text-[#9E7516] uppercase">
+          <span className="h-[1px] w-8 bg-[#E5A910]" />
+          <span className="font-mono-eyebrow text-[11px] font-medium tracking-[0.2em] text-[#B47B00] uppercase">
             Preguntas frecuentes
           </span>
         </div>
@@ -35,7 +35,7 @@ export function FaqSection() {
                     {item.q}
                   </span>
                   <ChevronDown
-                    className={`h-4 w-4 shrink-0 text-[#9E7516] transition-transform duration-200 ${
+                    className={`h-4 w-4 shrink-0 text-[#B47B00] transition-transform duration-200 ${
                       isOpen ? 'rotate-180' : ''
                     }`}
                   />

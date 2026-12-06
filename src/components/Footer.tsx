@@ -14,13 +14,13 @@ export function Footer({ onSelectCase }: FooterProps) {
   return (
     <>
       {/* Editorial Split Closing Banner with Real Edgard Photo */}
-      <section className="bg-[#F6F4EF] py-16">
+      <section className="bg-[#F8FAFC] py-16">
         <div className="mx-auto max-w-[1260px] px-5 sm:px-8">
           <div className="grid overflow-hidden rounded-2xl bg-[#061830] text-white shadow-[0_28px_70px_rgba(6,24,48,0.2)] lg:grid-cols-12">
             <div className="flex flex-col justify-center p-8 sm:p-12 lg:col-span-7">
               <div className="flex items-center gap-3">
-                <span className="h-[1px] w-8 bg-[#E4BA4A]" />
-                <span className="font-mono-eyebrow text-[11px] font-semibold tracking-[0.2em] text-[#E4BA4A] uppercase">
+                <span className="h-[1px] w-8 bg-[#F5C531]" />
+                <span className="font-mono-eyebrow text-[11px] font-semibold tracking-[0.2em] text-[#F5C531] uppercase">
                   Atención hoy en todo el Perú
                 </span>
               </div>
@@ -37,7 +37,7 @@ export function Footer({ onSelectCase }: FooterProps) {
                   href={directWhatsapp}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group inline-flex items-center gap-2.5 rounded-xl bg-[#188F49] px-6 py-4 text-sm font-bold text-white transition-colors hover:bg-[#13743B]"
+                  className="group inline-flex items-center gap-2.5 rounded-xl bg-[#059669] px-6 py-4 text-sm font-bold text-white transition-colors hover:bg-[#047857]"
                 >
                   <MessageCircle className="h-4 w-4" />
                   Escribir al {FIRM_CONFIG.whatsappDisplay}
@@ -45,7 +45,7 @@ export function Footer({ onSelectCase }: FooterProps) {
                 </a>
                 <a
                   href="#calculadora"
-                  className="inline-flex items-center gap-2 rounded-xl border border-white/25 px-6 py-4 text-sm font-semibold text-white transition-colors hover:border-[#E4BA4A] hover:text-[#E4BA4A]"
+                  className="inline-flex items-center gap-2 rounded-xl border border-white/25 px-6 py-4 text-sm font-semibold text-white transition-colors hover:border-[#F5C531] hover:text-[#F5C531]"
                 >
                   Calcular pensión
                 </a>
@@ -72,7 +72,7 @@ export function Footer({ onSelectCase }: FooterProps) {
             {/* Brand */}
             <div className="md:col-span-5">
               <div className="flex items-center gap-3.5">
-                <div className="h-14 w-14 shrink-0 overflow-hidden rounded-full border border-[#C9971C]/50 bg-white p-1">
+                <div className="h-14 w-14 shrink-0 overflow-hidden rounded-full border border-[#E5A910]/50 bg-white p-1">
                   <img
                     src="/images/logo-cuyubamba.jpg"
                     alt="Cuyubamba Legal"
@@ -83,7 +83,7 @@ export function Footer({ onSelectCase }: FooterProps) {
                   <p className="font-serif-editorial text-2xl font-bold text-white">
                     {FIRM_CONFIG.brandName}
                   </p>
-                  <p className="font-mono-eyebrow text-[10px] tracking-[0.2em] text-[#E4BA4A] uppercase">
+                  <p className="font-mono-eyebrow text-[10px] tracking-[0.2em] text-[#F5C531] uppercase">
                     {FIRM_CONFIG.subtitle} · {FIRM_CONFIG.founder}
                   </p>
                 </div>
@@ -96,7 +96,7 @@ export function Footer({ onSelectCase }: FooterProps) {
 
             {/* Trámites */}
             <div className="md:col-span-4">
-              <h4 className="font-mono-eyebrow text-[11px] font-semibold tracking-[0.18em] text-[#E4BA4A] uppercase">
+              <h4 className="font-mono-eyebrow text-[11px] font-semibold tracking-[0.18em] text-[#F5C531] uppercase">
                 Trámites principales
               </h4>
               <ul className="mt-4 space-y-2.5 text-sm">
@@ -105,7 +105,7 @@ export function Footer({ onSelectCase }: FooterProps) {
                     <button
                       type="button"
                       onClick={() => onSelectCase(item)}
-                      className="cursor-pointer text-left text-white/80 transition-colors hover:text-[#E4BA4A]"
+                      className="cursor-pointer text-left text-white/80 transition-colors hover:text-[#F5C531]"
                     >
                       {item.shortTitle}
                     </button>
@@ -116,7 +116,7 @@ export function Footer({ onSelectCase }: FooterProps) {
 
             {/* Contacto */}
             <div className="md:col-span-3">
-              <h4 className="font-mono-eyebrow text-[11px] font-semibold tracking-[0.18em] text-[#E4BA4A] uppercase">
+              <h4 className="font-mono-eyebrow text-[11px] font-semibold tracking-[0.18em] text-[#F5C531] uppercase">
                 Contacto directo
               </h4>
               <div className="mt-4 space-y-2.5 text-sm text-white/80">
@@ -124,17 +124,17 @@ export function Footer({ onSelectCase }: FooterProps) {
                   href={directWhatsapp}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center gap-2 font-semibold text-white hover:text-[#E4BA4A]"
+                  className="flex items-center gap-2 font-semibold text-white hover:text-[#F5C531]"
                 >
-                  <Phone className="h-4 w-4 text-[#E4BA4A]" />
+                  <Phone className="h-4 w-4 text-[#F5C531]" />
                   {FIRM_CONFIG.whatsappDisplay}
                 </a>
                 <p className="flex items-start gap-2 text-xs text-white/65">
-                  <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#E4BA4A]" />
+                  <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#F5C531]" />
                   {FIRM_CONFIG.location}
                 </p>
                 <p className="flex items-start gap-2 text-xs text-white/65">
-                  <Clock className="mt-0.5 h-4 w-4 shrink-0 text-[#E4BA4A]" />
+                  <Clock className="mt-0.5 h-4 w-4 shrink-0 text-[#F5C531]" />
                   {FIRM_CONFIG.schedule}
                 </p>
               </div>
@@ -157,7 +157,7 @@ export function Footer({ onSelectCase }: FooterProps) {
         target="_blank"
         rel="noopener noreferrer"
         aria-label="WhatsApp Cuyubamba Legal"
-        className="fixed right-5 bottom-5 z-40 inline-flex items-center gap-2 rounded-full bg-[#188F49] px-4 py-3 text-xs font-bold text-white shadow-xl transition-transform hover:scale-105 hover:bg-[#13743B]"
+        className="fixed right-5 bottom-5 z-40 inline-flex items-center gap-2 rounded-full bg-[#059669] px-4 py-3 text-xs font-bold text-white shadow-xl transition-transform hover:scale-105 hover:bg-[#047857]"
       >
         <MessageCircle className="h-4 w-4" />
         <span className="hidden sm:inline">WhatsApp</span>

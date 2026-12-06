@@ -108,7 +108,7 @@ export function CaseIntakeForm({
         <div className="grid items-start gap-10 lg:grid-cols-12">
           {/* Left: Selected Case + Edgard Avatar + Live Message Preview */}
           <div className="lg:col-span-5">
-            <span className="font-mono-eyebrow text-[11px] font-semibold tracking-[0.18em] text-[#DEB545] uppercase">
+            <span className="font-mono-eyebrow text-[11px] font-semibold tracking-[0.18em] text-[#F5C531] uppercase">
               Envío directo a WhatsApp · {FIRM_CONFIG.whatsappDisplay}
             </span>
 
@@ -130,7 +130,7 @@ export function CaseIntakeForm({
                 className="h-16 w-16 shrink-0 rounded-xl object-cover object-top"
               />
               <div className="min-w-0">
-                <span className="font-mono-eyebrow text-[10px] tracking-[0.16em] text-[#DEB545] uppercase">
+                <span className="font-mono-eyebrow text-[10px] tracking-[0.16em] text-[#F5C531] uppercase">
                   {selectedCase.category}
                 </span>
                 <p className="truncate font-serif-editorial text-xl font-semibold text-white">
@@ -150,7 +150,7 @@ export function CaseIntakeForm({
                 <button
                   type="button"
                   onClick={handleCopy}
-                  className="inline-flex cursor-pointer items-center gap-1 text-xs font-semibold text-white/75 hover:text-[#DEB545]"
+                  className="inline-flex cursor-pointer items-center gap-1 text-xs font-semibold text-white/75 hover:text-[#F5C531]"
                 >
                   {copied ? (
                     <>
@@ -189,7 +189,7 @@ export function CaseIntakeForm({
                   id="case-select"
                   value={selectedCase.id}
                   onChange={(e) => onSelectCaseById(e.target.value)}
-                  className="mt-1.5 w-full rounded-xl border border-[#061830]/20 bg-[#F7F6F2] px-4 py-3 text-sm font-bold text-[#061830] focus:border-[#061830] focus:bg-white focus:outline-none"
+                  className="mt-1.5 w-full rounded-xl border border-[#061830]/20 bg-[#F8FAFC] px-4 py-3 text-sm font-bold text-[#061830] focus:border-[#061830] focus:bg-white focus:outline-none"
                 >
                   {LEGAL_CASES.map((c) => (
                     <option key={c.id} value={c.id}>
@@ -201,7 +201,7 @@ export function CaseIntakeForm({
 
               {/* Dynamic Case Questions */}
               {selectedCase.questions.length > 0 && (
-                <div className="grid gap-3.5 rounded-xl border border-[#061830]/10 bg-[#F7F6F2] p-4 sm:grid-cols-2">
+                <div className="grid gap-3.5 rounded-xl border border-[#061830]/10 bg-[#F8FAFC] p-4 sm:grid-cols-2">
                   {selectedCase.questions.map((q) => (
                     <div
                       key={q.id}
@@ -361,14 +361,14 @@ export function CaseIntakeForm({
               {/* Submit Button */}
               <button
                 type="submit"
-                className="flex w-full cursor-pointer items-center justify-center gap-2.5 rounded-xl bg-[#188F49] px-6 py-4 text-sm font-bold text-white shadow-lg shadow-emerald-700/20 transition-colors hover:bg-[#13743B]"
+                className="flex w-full cursor-pointer items-center justify-center gap-2.5 rounded-xl bg-[#059669] px-6 py-4 text-sm font-bold text-white shadow-lg shadow-emerald-700/20 transition-colors hover:bg-[#047857]"
               >
                 <Send className="h-4 w-4" />
                 Enviar consulta al WhatsApp {FIRM_CONFIG.whatsappDisplay}
               </button>
 
               <p className="flex items-center justify-center gap-1.5 text-xs text-[#64748B]">
-                <Lock className="h-3.5 w-3.5 text-[#A87D16]" />
+                <Lock className="h-3.5 w-3.5 text-[#B47B00]" />
                 100% confidencial · {FIRM_CONFIG.schedule}
               </p>
 
@@ -380,7 +380,7 @@ export function CaseIntakeForm({
                       href={submittedUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 rounded-lg bg-[#188F49] px-4 py-2 text-xs font-bold text-white"
+                      className="inline-flex items-center gap-1.5 rounded-lg bg-[#059669] px-4 py-2 text-xs font-bold text-white"
                     >
                       Abrir WhatsApp
                       <ExternalLink className="h-3.5 w-3.5" />

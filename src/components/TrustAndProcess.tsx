@@ -37,8 +37,8 @@ export function TrustAndProcess() {
         <div className="grid items-end gap-6 lg:grid-cols-12">
           <div className="lg:col-span-7">
             <div className="flex items-center gap-3">
-              <span className="h-[1px] w-8 bg-[#C9971C]" />
-              <span className="font-mono-eyebrow text-[11px] font-semibold tracking-[0.2em] text-[#9E7516] uppercase">
+              <span className="h-[1px] w-8 bg-[#E5A910]" />
+              <span className="font-mono-eyebrow text-[11px] font-semibold tracking-[0.2em] text-[#B47B00] uppercase">
                 Conoce al equipo · Con Cuyubamba, todos ganan
               </span>
             </div>
@@ -73,7 +73,7 @@ export function TrustAndProcess() {
               </div>
               <div className="absolute inset-0 bg-gradient-to-t from-[#061830]/90 via-[#061830]/20 to-transparent" />
               <figcaption className="absolute inset-x-0 bottom-0 p-6 text-white">
-                <span className="font-mono-eyebrow text-[10px] font-semibold tracking-[0.18em] text-[#E4BA4A] uppercase">
+                <span className="font-mono-eyebrow text-[10px] font-semibold tracking-[0.18em] text-[#F5C531] uppercase">
                   {photo.label}
                 </span>
                 <p className="mt-1 text-sm leading-snug font-medium text-white/95">
@@ -87,7 +87,7 @@ export function TrustAndProcess() {
         {/* 3 Concrete Pillars + Direct WhatsApp CTA */}
         <div className="mt-10 grid gap-5 border-t border-[#061830]/10 pt-8 md:grid-cols-3">
           <div className="flex items-start gap-3.5">
-            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#F6F4EF] text-[#9E7516]">
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#F8FAFC] text-[#B47B00]">
               <Scale className="h-5 w-5" />
             </div>
             <div>
@@ -100,7 +100,7 @@ export function TrustAndProcess() {
           </div>
 
           <div className="flex items-start gap-3.5">
-            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#F6F4EF] text-[#9E7516]">
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#F8FAFC] text-[#B47B00]">
               <MapPin className="h-5 w-5" />
             </div>
             <div>
@@ -113,7 +113,7 @@ export function TrustAndProcess() {
           </div>
 
           <div className="flex items-start gap-3.5">
-            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#F6F4EF] text-[#188F49]">
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#F8FAFC] text-[#059669]">
               <ShieldCheck className="h-5 w-5" />
             </div>
             <div>
@@ -133,9 +133,9 @@ export function TrustAndProcess() {
             rel="noopener noreferrer"
             className="group inline-flex items-center gap-2.5 rounded-xl bg-[#061830] px-6 py-3.5 text-sm font-bold text-white transition-colors hover:bg-[#0B2242]"
           >
-            <MessageCircle className="h-4 w-4 text-[#E4BA4A]" />
+            <MessageCircle className="h-4 w-4 text-[#F5C531]" />
             Conversar directamente con Edgard Cuyubamba
-            <ArrowRight className="h-4 w-4 text-[#E4BA4A] transition-transform group-hover:translate-x-0.5" />
+            <ArrowRight className="h-4 w-4 text-[#F5C531] transition-transform group-hover:translate-x-0.5" />
           </a>
         </div>
       </div>

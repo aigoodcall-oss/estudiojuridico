@@ -29,7 +29,7 @@ export function Navbar({ onQuickConsult }: NavbarProps) {
             <span className="font-serif-editorial block text-[21px] font-bold tracking-tight text-[#061830] whitespace-nowrap">
               {FIRM_CONFIG.brandName}
             </span>
-            <span className="font-mono-eyebrow mt-0.5 block text-[9.5px] font-semibold tracking-[0.2em] text-[#A87D16] uppercase whitespace-nowrap">
+            <span className="font-mono-eyebrow mt-0.5 block text-[9.5px] font-semibold tracking-[0.2em] text-[#B47B00] uppercase whitespace-nowrap">
               {FIRM_CONFIG.subtitle} · Perú
             </span>
           </div>
@@ -69,7 +69,7 @@ export function Navbar({ onQuickConsult }: NavbarProps) {
             href={directWa}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 rounded-xl bg-[#188F49] px-4 py-2.5 text-xs font-bold text-white whitespace-nowrap transition-colors hover:bg-[#13743B]"
+            className="inline-flex items-center gap-2 rounded-xl bg-[#059669] px-4 py-2.5 text-xs font-bold text-white whitespace-nowrap transition-colors hover:bg-[#047857]"
           >
             <MessageCircle className="h-4 w-4" />
             {FIRM_CONFIG.whatsappDisplay}
@@ -102,7 +102,7 @@ export function Navbar({ onQuickConsult }: NavbarProps) {
                 key={item.href}
                 href={item.href}
                 onClick={() => setMenuOpen(false)}
-                className="rounded-lg px-3 py-2.5 text-sm font-semibold text-[#061830] hover:bg-[#F7F6F2]"
+                className="rounded-lg px-3 py-2.5 text-sm font-semibold text-[#061830] hover:bg-[#F8FAFC]"
               >
                 {item.label}
               </a>

@@ -2,15 +2,14 @@
 
 :root {
   --navy: #061830;
-  --navy-2: #0b2242;
-  --navy-3: #122e56;
-  --stone: #f6f4ef;
-  --stone-2: #ece8df;
+  --navy-2: #0a2447;
+  --navy-3: #123361;
+  --surface: #f8fafc;
   --paper: #ffffff;
-  --ink: #0a1628;
-  --ink-2: #4a586d;
-  --gold: #c9971c;
-  --gold-bright: #e4ba4a;
+  --ink: #061830;
+  --ink-2: #475569;
+  --gold: #e5a910;
+  --gold-bright: #f5c531;
   --serif: 'Cormorant Garamond', Georgia, serif;
   --sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
   --mono: 'JetBrains Mono', ui-monospace, monospace;
@@ -20,7 +19,7 @@
 @layer base {
   body {
     font-family: var(--sans);
-    background-color: var(--stone);
+    background-color: #ffffff;
     color: var(--ink);
     overflow-x: hidden;
   }
@@ -34,14 +33,14 @@
   }
 }
 
-/* Custom Bespoke Range Slider */
+/* Custom Navy + Gold Range Slider */
 input[type='range'].legal-slider {
   -webkit-appearance: none;
   appearance: none;
   width: 100%;
   height: 6px;
   border-radius: 999px;
-  background: linear-gradient(90deg, #061830 0%, #c9971c 100%);
+  background: linear-gradient(90deg, #061830 0%, #e5a910 100%);
   outline: none;
 }
 
@@ -60,7 +59,7 @@ input[type='range'].legal-slider::-webkit-slider-thumb {
 
 input[type='range'].legal-slider::-webkit-slider-thumb:hover {
   transform: scale(1.14);
-  border-color: #c9971c;
+  border-color: #e5a910;
 }
 
 input[type='range'].legal-slider::-moz-range-thumb {
@@ -73,37 +72,10 @@ input[type='range'].legal-slider::-moz-range-thumb {
   cursor: pointer;
 }
 
-/* Editorial Photo Grading */
 .editorial-photo {
-  filter: contrast(1.04) saturate(0.92);
-  transition: transform 0.8s var(--ease), filter 0.5s var(--ease);
+  transition: transform 0.75s var(--ease);
 }
 
 .group:hover .editorial-photo {
   transform: scale(1.04);
-  filter: contrast(1.06) saturate(1);
-}
-
-/* Smooth Entrance */
-@keyframes fadeUp {
-  from {
-    opacity: 0;
-    transform: translateY(20px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-.animate-fade-up {
-  animation: fadeUp 0.8s var(--ease) both;
-}
-
-.animate-fade-up-d1 {
-  animation: fadeUp 0.8s 0.1s var(--ease) both;
-}
-
-.animate-fade-up-d2 {
-  animation: fadeUp 0.8s 0.2s var(--ease) both;
 }

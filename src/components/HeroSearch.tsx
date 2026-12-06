@@ -72,15 +72,15 @@ export function HeroSearch({
       <div className="relative mx-auto max-w-[1260px] px-5 pt-14 pb-16 sm:px-8 sm:pt-20 sm:pb-24 lg:pt-24 lg:pb-28">
         <div className="max-w-[640px]">
           <div className="animate-fade-up flex items-center gap-3">
-            <span className="h-[1px] w-8 bg-[#E4BA4A]" />
-            <span className="font-mono-eyebrow text-[11px] font-medium tracking-[0.22em] text-[#E4BA4A] uppercase">
+            <span className="h-[1px] w-8 bg-[#F5C531]" />
+            <span className="font-mono-eyebrow text-[11px] font-medium tracking-[0.22em] text-[#F5C531] uppercase">
               {FIRM_CONFIG.brandName} · Estudio Jurídico · Perú
             </span>
           </div>
 
           <h1 className="animate-fade-up-d1 font-serif-editorial mt-5 text-[clamp(40px,5.2vw,72px)] leading-[1.01] font-medium tracking-[-0.015em] text-white">
             Defensa legal clara, cercana y{' '}
-            <em className="italic text-[#E4BA4A]">efectiva</em> para tu familia.
+            <em className="italic text-[#F5C531]">efectiva</em> para tu familia.
           </h1>
 
           <p className="animate-fade-up-d2 mt-5 max-w-[540px] text-[15.5px] leading-[1.7] text-white/80 sm:text-[17px]">
@@ -97,7 +97,7 @@ export function HeroSearch({
             <div
               className={`flex items-center rounded-xl border bg-white p-1.5 shadow-[0_24px_60px_rgba(0,0,0,0.4)] transition-all ${
                 isFocused
-                  ? 'border-[#E4BA4A] ring-4 ring-[#E4BA4A]/25'
+                  ? 'border-[#F5C531] ring-4 ring-[#F5C531]/25'
                   : 'border-white/20'
               }`}
             >
@@ -117,7 +117,7 @@ export function HeroSearch({
                 className="hidden shrink-0 items-center gap-1.5 rounded-lg bg-[#061830] px-5 py-3 text-xs font-bold tracking-[0.08em] text-white uppercase whitespace-nowrap transition-colors hover:bg-[#0B2242] sm:inline-flex"
               >
                 Buscar
-                <ArrowRight className="h-3.5 w-3.5 text-[#E4BA4A]" />
+                <ArrowRight className="h-3.5 w-3.5 text-[#F5C531]" />
               </a>
             </div>
 
@@ -131,17 +131,17 @@ export function HeroSearch({
                         <button
                           type="button"
                           onMouseDown={() => handleChoose(item)}
-                          className="flex w-full cursor-pointer items-center justify-between gap-3 px-4 py-3 text-left transition-colors hover:bg-[#F6F4EF]"
+                          className="flex w-full cursor-pointer items-center justify-between gap-3 px-4 py-3 text-left transition-colors hover:bg-[#F8FAFC]"
                         >
                           <div>
-                            <span className="font-mono-eyebrow text-[10px] font-semibold tracking-wider text-[#9E7516] uppercase">
+                            <span className="font-mono-eyebrow text-[10px] font-semibold tracking-wider text-[#B47B00] uppercase">
                               {item.category}
                             </span>
                             <p className="text-sm font-semibold text-[#061830]">
                               {item.title}
                             </p>
                           </div>
-                          <ArrowRight className="h-4 w-4 shrink-0 text-[#C9971C]" />
+                          <ArrowRight className="h-4 w-4 shrink-0 text-[#E5A910]" />
                         </button>
                       </li>
                     ))}
@@ -156,7 +156,7 @@ export function HeroSearch({
                       onMouseDown={() =>
                         handleChoose(LEGAL_CASES[LEGAL_CASES.length - 1])
                       }
-                      className="mt-2 cursor-pointer text-xs font-bold text-[#061830] underline decoration-[#C9971C]"
+                      className="mt-2 cursor-pointer text-xs font-bold text-[#061830] underline decoration-[#E5A910]"
                     >
                       Abrir consulta personalizada →
                     </button>
@@ -175,7 +175,7 @@ export function HeroSearch({
                   key={item.id}
                   type="button"
                   onClick={() => onSelectCase(item)}
-                  className="cursor-pointer rounded-full border border-white/20 bg-white/10 px-3.5 py-1.5 text-xs font-medium text-white backdrop-blur-sm transition-all hover:border-[#E4BA4A] hover:bg-[#C9971C] hover:text-[#061830]"
+                  className="cursor-pointer rounded-full border border-white/20 bg-white/10 px-3.5 py-1.5 text-xs font-medium text-white backdrop-blur-sm transition-all hover:border-[#F5C531] hover:bg-[#E5A910] hover:text-[#061830]"
                 >
                   {item.shortTitle}
                 </button>
@@ -187,13 +187,13 @@ export function HeroSearch({
           <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3 text-xs text-white/80">
             <a
               href="#calculadora"
-              className="inline-flex items-center gap-2 font-semibold text-[#E4BA4A] transition-colors hover:text-white"
+              className="inline-flex items-center gap-2 font-semibold text-[#F5C531] transition-colors hover:text-white"
             >
               <Calculator className="h-4 w-4" />
               Calcular pensión de alimentos gratis →
             </a>
             <span className="inline-flex items-center gap-1.5 text-white/75">
-              <ShieldCheck className="h-4 w-4 text-[#E4BA4A]" />
+              <ShieldCheck className="h-4 w-4 text-[#F5C531]" />
               Atención en Lima y las 25 regiones
             </span>
           </div>
@@ -205,19 +205,19 @@ export function HeroSearch({
         <div className="mx-auto grid max-w-[1260px] grid-cols-1 divide-y divide-white/10 px-5 sm:grid-cols-3 sm:divide-x sm:divide-y-0 sm:px-8">
           <div className="flex items-center justify-between py-4 sm:pr-6">
             <span className="text-xs text-white/65">Cobertura Nacional</span>
-            <span className="font-serif-editorial text-xl font-semibold text-[#E4BA4A]">
+            <span className="font-serif-editorial text-xl font-semibold text-[#F5C531]">
               25 Regiones
             </span>
           </div>
           <div className="flex items-center justify-between py-4 sm:px-6">
             <span className="text-xs text-white/65">Tasas Judiciales en Alimentos</span>
-            <span className="font-serif-editorial text-xl font-semibold text-[#E4BA4A]">
+            <span className="font-serif-editorial text-xl font-semibold text-[#F5C531]">
               Exonerado (S/ 0)
             </span>
           </div>
           <div className="flex items-center justify-between py-4 sm:pl-6">
             <span className="text-xs text-white/65">Canal Directo</span>
-            <span className="font-serif-editorial text-xl font-semibold text-[#E4BA4A]">
+            <span className="font-serif-editorial text-xl font-semibold text-[#F5C531]">
               WhatsApp Hoy
             </span>
           </div>
