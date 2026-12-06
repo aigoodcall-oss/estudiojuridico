@@ -5,6 +5,7 @@ import { CaseIntakeForm } from './components/CaseIntakeForm';
 import { FaqSection } from './components/FaqSection';
 import { Footer } from './components/Footer';
 import { HeroSearch } from './components/HeroSearch';
+import { HowItWorks } from './components/HowItWorks';
 import { Navbar } from './components/Navbar';
 import { TrustAndProcess } from './components/TrustAndProcess';
 import { LEGAL_CASES, LegalCase } from './data/cases';
@@ -70,11 +71,10 @@ export function App() {
           onSelectCase={handleSelectCase}
           searchQuery={searchQuery}
           onSearchQueryChange={setSearchQuery}
+          onStart={scrollToForm}
         />
 
-        <div className="reveal">
-          <AlimentosCalculator onStartDemandWithCalc={handleStartDemandWithCalc} />
-        </div>
+        <HowItWorks />
 
         <div className="reveal">
           <CaseCatalog
@@ -86,7 +86,11 @@ export function App() {
         </div>
 
         <div className="reveal">
-          <TrustAndProcess />
+          <AlimentosCalculator onStartDemandWithCalc={handleStartDemandWithCalc} />
+        </div>
+
+        <div className="reveal">
+          <TrustAndProcess onStart={scrollToForm} />
         </div>
 
         <div className="reveal">

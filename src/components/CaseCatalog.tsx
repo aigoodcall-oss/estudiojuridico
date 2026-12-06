@@ -1,5 +1,5 @@
 import { ArrowRight, CheckCircle2, Clock, FileCheck2, Scale, Search } from 'lucide-react';
-import { useMemo, useState } from 'react';
+import { useMemo, useRef, useState } from 'react';
 import { CASE_CATEGORIES, CaseCategory, LEGAL_CASES, LegalCase } from '../data/cases';
 
 interface CaseCatalogProps {
@@ -74,6 +74,17 @@ export function CaseCatalog({
 }: CaseCatalogProps) {
   const [activeCategory, setActiveCategory] = useState<'Todos' | CaseCategory>('Todos');
   const [previewCaseId, setPreviewCaseId] = useState<string>(selectedCaseId);
+  const dossierRef = useRef<HTMLElement>(null);
+
+  const previewCase = (id: string) => {
+    setPreviewCaseId(id);
+    // En móvil la ficha queda debajo de la lista: llevamos al usuario hasta ella
+    if (window.innerWidth < 1024) {
+      requestAnimationFrame(() =>
+        dossierRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+      );
+    }
+  };
 
   const filteredCases = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
@@ -109,12 +120,12 @@ export function CaseCatalog({
           <div>
             <div className="flex items-center gap-3">
               <span className="h-[1px] w-8 bg-[#E5A910]" />
-              <span className="font-mono-eyebrow text-[11px] font-semibold tracking-[0.18em] text-[#B47B00] uppercase">
-                Explorador de Casos y Requisitos · Perú
+              <span className="font-mono-eyebrow text-[11px] font-semibold tracking-[0.18em] text-[#8C6200] uppercase">
+                Paso 1 · Elige tu caso
               </span>
             </div>
             <h2 className="font-serif-editorial mt-3 text-[clamp(32px,3.8vw,50px)] leading-[1.05] font-semibold text-[#061830]">
-              Elige tu caso y revisa qué necesitas hoy
+              ¿Qué necesitas resolver? Toca tu caso y mira qué documentos llevar.
             </h2>
           </div>
 
@@ -162,8 +173,7 @@ export function CaseCatalog({
                   <button
                     key={item.id}
                     type="button"
-                    onClick={() => setPreviewCaseId(item.id)}
-                    onDoubleClick={() => onSelectCase(item)}
+                    onClick={() => previewCase(item.id)}
                     className={`group flex cursor-pointer flex-col justify-between rounded-xl border p-4.5 text-left transition-all duration-200 ${
                       isPreview
                         ? 'border-[#061830] bg-[#061830] text-white shadow-[0_14px_32px_rgba(6,24,48,0.18)]'
@@ -174,7 +184,7 @@ export function CaseCatalog({
                       <div className="flex items-center justify-between gap-2">
                         <span
                           className={`font-mono-eyebrow text-[10px] font-semibold tracking-[0.14em] uppercase ${
-                            isPreview ? 'text-[#F5C531]' : 'text-[#B47B00]'
+                            isPreview ? 'text-[#E5A910]' : 'text-[#8C6200]'
                           }`}
                         >
                           {item.category}
@@ -183,7 +193,7 @@ export function CaseCatalog({
                           <span
                             className={`rounded px-1.5 py-0.5 text-[9.5px] font-bold uppercase ${
                               isPreview
-                                ? 'bg-[#F5C531]/20 text-[#F5C531]'
+                                ? 'bg-[#E5A910]/20 text-[#E5A910]'
                                 : 'bg-[#F8FAFC] text-[#061830]'
                             }`}
                           >
@@ -210,7 +220,7 @@ export function CaseCatalog({
                       <span>{item.estimatedTime}</span>
                       <ArrowRight
                         className={`h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 ${
-                          isPreview ? 'text-[#F5C531]' : 'text-[#061830]'
+                          isPreview ? 'text-[#E5A910]' : 'text-[#061830]'
                         }`}
                       />
                     </div>
@@ -220,9 +230,9 @@ export function CaseCatalog({
             </div>
 
             {/* Right: Sticky Live Legal Case Dossier */}
-            <aside className="rounded-2xl border border-[#061830]/12 bg-white p-6 shadow-[0_22px_55px_rgba(6,24,48,0.09)] sm:p-8 lg:sticky lg:top-24 lg:col-span-5">
+            <aside ref={dossierRef} className="scroll-mt-24 rounded-2xl border border-[#061830]/12 bg-white p-6 shadow-[0_22px_55px_rgba(6,24,48,0.09)] sm:p-8 lg:sticky lg:top-24 lg:col-span-5">
               <div className="flex items-center justify-between">
-                <span className="font-mono-eyebrow text-[10.5px] font-semibold tracking-[0.16em] text-[#B47B00] uppercase">
+                <span className="font-mono-eyebrow text-[10.5px] font-semibold tracking-[0.16em] text-[#8C6200] uppercase">
                   Ficha del trámite · {activePreviewCase.category}
                 </span>
                 <span className="inline-flex items-center gap-1 rounded-full bg-[#F8FAFC] px-2.5 py-1 text-[11px] font-semibold text-[#061830]">
@@ -241,7 +251,7 @@ export function CaseCatalog({
 
               {/* Legal Basis */}
               <div className="mt-5 flex items-start gap-2.5 rounded-xl border border-[#E5A910]/30 bg-[#F8FAFC] p-3.5">
-                <Scale className="mt-0.5 h-4 w-4 shrink-0 text-[#B47B00]" />
+                <Scale className="mt-0.5 h-4 w-4 shrink-0 text-[#8C6200]" />
                 <p className="text-xs leading-relaxed font-medium text-[#061830]">
                   {activePreviewCase.legalNote}
                 </p>
@@ -259,7 +269,7 @@ export function CaseCatalog({
                       key={req}
                       className="flex items-start gap-2.5 text-sm text-[#334155]"
                     >
-                      <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#059669]" />
+                      <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#8C6200]" />
                       <span>{req}</span>
                     </li>
                   ))}
@@ -270,10 +280,10 @@ export function CaseCatalog({
               <button
                 type="button"
                 onClick={() => onSelectCase(activePreviewCase)}
-                className="mt-7 flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#061830] px-6 py-4 text-sm font-bold text-white shadow-lg shadow-[#061830]/20 transition-all hover:bg-[#0B2242]"
+                className="btn-gold mt-7 w-full cursor-pointer px-6 py-4 text-sm"
               >
-                Iniciar este caso en el formulario
-                <ArrowRight className="h-4 w-4 text-[#F5C531]" />
+                Continuar con este caso · Paso 2
+                <ArrowRight className="h-4 w-4" />
               </button>
             </aside>
           </div>
@@ -295,7 +305,7 @@ export function CaseCatalog({
               className="mt-4 inline-flex cursor-pointer items-center gap-2 rounded-xl bg-[#061830] px-5 py-3 text-xs font-bold text-white"
             >
               Abrir consulta personalizada
-              <ArrowRight className="h-4 w-4 text-[#F5C531]" />
+              <ArrowRight className="h-4 w-4 text-[#E5A910]" />
             </button>
           </div>
         )}

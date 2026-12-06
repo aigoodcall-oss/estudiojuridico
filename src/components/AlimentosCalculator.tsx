@@ -79,7 +79,7 @@ export function AlimentosCalculator({
               <span className="h-[2px] w-8 bg-[#E5A910]" />
               <span className="font-mono-eyebrow inline-flex items-center gap-1.5 text-[11px] font-bold tracking-[0.16em] text-[#061830] uppercase">
                 <Calculator className="h-3.5 w-3.5 text-[#E5A910]" />
-                Simulador Legal · Art. 648 CPC (Perú)
+                Si tu caso es de alimentos · Art. 648 CPC
               </span>
             </div>
             <h2 className="font-serif-editorial mt-3 text-[clamp(32px,3.8vw,50px)] leading-[1.05] font-semibold text-[#061830]">
@@ -144,7 +144,7 @@ export function AlimentosCalculator({
                         onClick={() => setChildrenCount(n)}
                         className={`cursor-pointer rounded-lg border py-2.5 text-xs font-bold transition-all ${
                           childrenCount === n
-                            ? 'border-[#061830] bg-[#061830] text-[#F5C531]'
+                            ? 'border-[#061830] bg-[#061830] text-[#E5A910]'
                             : 'border-slate-200 bg-[#F8FAFC] text-[#061830] hover:border-[#061830]'
                         }`}
                       >
@@ -169,7 +169,7 @@ export function AlimentosCalculator({
                         onClick={() => setHasOtherChildren(opt.val)}
                         className={`cursor-pointer rounded-lg border py-2.5 text-xs font-bold transition-all ${
                           hasOtherChildren === opt.val
-                            ? 'border-[#061830] bg-[#061830] text-[#F5C531]'
+                            ? 'border-[#061830] bg-[#061830] text-[#E5A910]'
                             : 'border-slate-200 bg-[#F8FAFC] text-[#061830] hover:border-[#061830]'
                         }`}
                       >
@@ -194,7 +194,7 @@ export function AlimentosCalculator({
                         onClick={() => setIsInformal(opt.val)}
                         className={`cursor-pointer rounded-lg border py-2.5 text-xs font-bold transition-all ${
                           isInformal === opt.val
-                            ? 'border-[#061830] bg-[#061830] text-[#F5C531]'
+                            ? 'border-[#061830] bg-[#061830] text-[#E5A910]'
                             : 'border-slate-200 bg-[#F8FAFC] text-[#061830] hover:border-[#061830]'
                         }`}
                       >
@@ -229,7 +229,7 @@ export function AlimentosCalculator({
           <div className="flex flex-col justify-between bg-[#061830] p-6 text-white sm:p-9 lg:col-span-5">
             <div>
               <div className="flex items-center justify-between">
-                <span className="font-mono-eyebrow inline-flex items-center gap-1.5 text-[10.5px] font-bold tracking-[0.18em] text-[#F5C531] uppercase">
+                <span className="font-mono-eyebrow inline-flex items-center gap-1.5 text-[10.5px] font-bold tracking-[0.18em] text-[#E5A910] uppercase">
                   <Sparkles className="h-3.5 w-3.5" />
                   Respaldo Legal en Perú
                 </span>
@@ -241,9 +241,9 @@ export function AlimentosCalculator({
                 </p>
                 <p className="font-serif-editorial mt-1 text-5xl font-bold tracking-tight text-white">
                   S/ {calc.monthlyPotential.toLocaleString('es-PE')}
-                  <span className="ml-1.5 text-xl font-normal text-[#F5C531]">/ mes</span>
+                  <span className="ml-1.5 text-xl font-normal text-[#E5A910]">/ mes</span>
                 </p>
-                <p className="mt-2 text-xs font-semibold text-emerald-400">
+                <p className="mt-2 text-xs font-semibold text-[#E5A910]">
                   Equivalente a ~S/ {calc.annualPotential.toLocaleString('es-PE')} al año{' '}
                   {!isInformal ? '(incluye gratificaciones de julio y diciembre)' : ''}
                 </p>
@@ -255,18 +255,18 @@ export function AlimentosCalculator({
                   <span className="text-slate-200">
                     Objetivo legal: <strong className="text-white">hasta {calc.targetPct}%</strong>
                   </span>
-                  <span className="font-mono-eyebrow text-[11px] font-bold text-[#F5C531]">
+                  <span className="font-mono-eyebrow text-[11px] font-bold text-[#E5A910]">
                     Tope ley 60%: S/ {calc.legalCap.toLocaleString('es-PE')}
                   </span>
                 </div>
                 <div className="mt-2.5 h-2.5 w-full overflow-hidden rounded-full bg-white/10">
                   <div
-                    className="h-full rounded-full bg-gradient-to-r from-[#E5A910] to-[#FDE047] transition-all duration-300"
+                    className="h-full rounded-full bg-gradient-to-r from-[#E5A910] to-[#E5A910] transition-all duration-300"
                     style={{ width: `${barPercent}%` }}
                   />
                 </div>
                 <p className="mt-3 flex items-start gap-2 text-[11.5px] leading-relaxed text-slate-300">
-                  <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-[#F5C531]" />
+                  <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-[#E5A910]" />
                   <span>
                     {isInformal
                       ? 'No necesitas boletas ni planilla: solicitamos asignación anticipada rápida y el trámite es exonerado de tasas judiciales.'
@@ -281,7 +281,7 @@ export function AlimentosCalculator({
                 href={directWaUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#059669] px-5 py-3.5 text-sm font-bold text-white shadow-lg shadow-emerald-950/30 transition-all hover:bg-[#047857]"
+                className="btn-gold btn-sheen w-full px-5 py-3.5 text-sm"
               >
                 Iniciar mi demanda por WhatsApp
                 <ArrowRight className="h-4 w-4" />
@@ -289,7 +289,7 @@ export function AlimentosCalculator({
               <button
                 type="button"
                 onClick={() => onStartDemandWithCalc(calcSummary)}
-                className="w-full cursor-pointer rounded-xl border border-white/20 py-2.5 text-xs font-semibold text-slate-200 transition-colors hover:border-[#F5C531] hover:text-[#F5C531]"
+                className="w-full cursor-pointer rounded-xl border border-white/20 py-2.5 text-xs font-semibold text-slate-200 transition-colors hover:border-[#E5A910] hover:text-[#E5A910]"
               >
                 Usar este cálculo en el formulario ↓
               </button>

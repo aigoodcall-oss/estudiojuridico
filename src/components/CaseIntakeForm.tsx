@@ -108,12 +108,12 @@ export function CaseIntakeForm({
         <div className="grid items-start gap-10 lg:grid-cols-12">
           {/* Left: Selected Case + Edgard Avatar + Live Message Preview */}
           <div className="lg:col-span-5">
-            <span className="font-mono-eyebrow text-[11px] font-semibold tracking-[0.18em] text-[#F5C531] uppercase">
-              Envío directo a WhatsApp · {FIRM_CONFIG.whatsappDisplay}
+            <span className="font-mono-eyebrow text-[11px] font-semibold tracking-[0.18em] text-[#E5A910] uppercase">
+              Paso 2 de 2 · Tu ficha confidencial
             </span>
 
             <h2 className="font-serif-editorial mt-2.5 text-[clamp(30px,3.6vw,46px)] leading-[1.06] font-semibold text-white">
-              Completa tu ficha y conversemos hoy mismo.
+              Cuéntanos tu caso. Edgard te responde hoy.
             </h2>
 
             <p className="mt-3 text-sm leading-relaxed text-white/75">
@@ -130,7 +130,7 @@ export function CaseIntakeForm({
                 className="h-16 w-16 shrink-0 rounded-xl object-cover object-top"
               />
               <div className="min-w-0">
-                <span className="font-mono-eyebrow text-[10px] tracking-[0.16em] text-[#F5C531] uppercase">
+                <span className="font-mono-eyebrow text-[10px] tracking-[0.16em] text-[#E5A910] uppercase">
                   {selectedCase.category}
                 </span>
                 <p className="truncate font-serif-editorial text-xl font-semibold text-white">
@@ -141,20 +141,23 @@ export function CaseIntakeForm({
             </div>
 
             {/* Clean Message Preview */}
-            <div className="mt-5 rounded-2xl border border-white/15 bg-[#091D38] p-5">
-              <div className="flex items-center justify-between border-b border-white/10 pb-3">
-                <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-400">
+            <details className="group/prev mt-5 rounded-2xl border border-white/15 bg-[#091D38] p-5 [&_summary::-webkit-details-marker]:hidden">
+              <summary className="flex cursor-pointer list-none items-center justify-between group-open/prev:border-b group-open/prev:border-white/10 group-open/prev:pb-3">
+                <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#E5A910]">
                   <MessageCircle className="h-3.5 w-3.5" />
-                  Mensaje que se enviará a WhatsApp
+                  Ver el mensaje que se enviará
                 </span>
                 <button
                   type="button"
-                  onClick={handleCopy}
-                  className="inline-flex cursor-pointer items-center gap-1 text-xs font-semibold text-white/75 hover:text-[#F5C531]"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    handleCopy();
+                  }}
+                  className="inline-flex cursor-pointer items-center gap-1 text-xs font-semibold text-white/75 hover:text-[#E5A910]"
                 >
                   {copied ? (
                     <>
-                      <Check className="h-3.5 w-3.5 text-emerald-400" />
+                      <Check className="h-3.5 w-3.5 text-[#E5A910]" />
                       Copiado
                     </>
                   ) : (
@@ -164,11 +167,11 @@ export function CaseIntakeForm({
                     </>
                   )}
                 </button>
-              </div>
+              </summary>
               <pre className="mt-3 max-h-52 overflow-y-auto font-sans text-xs leading-relaxed whitespace-pre-wrap text-white/85">
                 {formattedMessage}
               </pre>
-            </div>
+            </details>
           </div>
 
           {/* Right: Crisp White Form Card */}
@@ -361,26 +364,26 @@ export function CaseIntakeForm({
               {/* Submit Button */}
               <button
                 type="submit"
-                className="flex w-full cursor-pointer items-center justify-center gap-2.5 rounded-xl bg-[#059669] px-6 py-4 text-sm font-bold text-white shadow-lg shadow-emerald-700/20 transition-colors hover:bg-[#047857]"
+                className="btn-gold btn-sheen w-full cursor-pointer px-6 py-4 text-[15px]"
               >
                 <Send className="h-4 w-4" />
-                Enviar consulta al WhatsApp {FIRM_CONFIG.whatsappDisplay}
+                Enviar mi caso a Edgard por WhatsApp
               </button>
 
               <p className="flex items-center justify-center gap-1.5 text-xs text-[#64748B]">
-                <Lock className="h-3.5 w-3.5 text-[#B47B00]" />
+                <Lock className="h-3.5 w-3.5 text-[#8C6200]" />
                 100% confidencial · {FIRM_CONFIG.schedule}
               </p>
 
               {submittedUrl && (
-                <div className="rounded-xl border border-emerald-200 bg-emerald-50 p-4 text-sm text-emerald-950">
+                <div className="rounded-xl border border-[#E5A910]/40 bg-[#FFF8E6] p-4 text-sm text-[#061830]">
                   <p className="font-bold">Se abrió WhatsApp con tu consulta lista.</p>
                   <div className="mt-2.5 flex flex-wrap gap-2">
                     <a
                       href={submittedUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 rounded-lg bg-[#059669] px-4 py-2 text-xs font-bold text-white"
+                      className="btn-navy px-4 py-2 text-xs"
                     >
                       Abrir WhatsApp
                       <ExternalLink className="h-3.5 w-3.5" />
@@ -388,7 +391,7 @@ export function CaseIntakeForm({
                     <button
                       type="button"
                       onClick={handleCopy}
-                      className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-emerald-300 bg-white px-4 py-2 text-xs font-bold text-emerald-950"
+                      className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-[#061830]/20 bg-white px-4 py-2 text-xs font-bold text-[#061830]"
                     >
                       <Copy className="h-3.5 w-3.5" />
                       {copied ? 'Copiado' : 'Copiar mensaje'}

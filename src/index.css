@@ -9,7 +9,7 @@
   --ink: #061830;
   --ink-2: #475569;
   --gold: #e5a910;
-  --gold-bright: #f5c531;
+  --gold-bright: #E5A910;
   --serif: 'Cormorant Garamond', Georgia, serif;
   --sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
   --mono: 'JetBrains Mono', ui-monospace, monospace;
@@ -134,7 +134,7 @@
 
 .portrait-card:hover {
   transform: translateY(-4px);
-  box-shadow: 0 36px 85px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(245, 197, 49, 0.45);
+  box-shadow: 0 36px 85px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(229, 169, 16, 0.45);
 }
 
 /* Custom Navy + Gold Range Slider */
@@ -174,6 +174,68 @@ input[type='range'].legal-slider::-moz-range-thumb {
   border: 3px solid #061830;
   box-shadow: 0 4px 14px rgba(6, 24, 48, 0.28);
   cursor: pointer;
+}
+
+/* ── Sistema de botones: un solo CTA dorado, un secundario navy ── */
+.btn-gold {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  border-radius: 0.85rem;
+  background: var(--gold);
+  color: var(--navy);
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  box-shadow: 0 10px 28px rgba(229, 169, 16, 0.28), inset 0 -2px 0 rgba(6, 24, 48, 0.18);
+  transition: transform 0.2s var(--ease), box-shadow 0.2s var(--ease), background-color 0.2s;
+}
+
+.btn-gold:hover {
+  transform: translateY(-2px);
+  background: #f0b829;
+  box-shadow: 0 16px 34px rgba(229, 169, 16, 0.36), inset 0 -2px 0 rgba(6, 24, 48, 0.18);
+}
+
+.btn-navy {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  border-radius: 0.85rem;
+  background: var(--navy);
+  color: #fff;
+  font-weight: 700;
+  transition: transform 0.2s var(--ease), background-color 0.2s;
+}
+
+.btn-navy:hover {
+  transform: translateY(-2px);
+  background: var(--navy-3);
+}
+
+/* ── Ruta de 3 pasos (elemento firma: la estrella del logo marca el camino) ── */
+.ruta-star {
+  clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+}
+
+.ruta-line {
+  background-image: linear-gradient(90deg, rgba(229, 169, 16, 0.55) 50%, transparent 50%);
+  background-size: 12px 2px;
+  background-repeat: repeat-x;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal,
+  .hero-rise,
+  .hero-rise-1,
+  .hero-rise-2,
+  .hero-rise-3 {
+    animation: none !important;
+    transition: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
 }
 
 .editorial-photo {

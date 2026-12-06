@@ -7,6 +7,7 @@ interface HeroSearchProps {
   onSelectCase: (legalCase: LegalCase) => void;
   searchQuery: string;
   onSearchQueryChange: (value: string) => void;
+  onStart: () => void;
 }
 
 const QUICK_IDS = [
@@ -20,6 +21,7 @@ export function HeroSearch({
   onSelectCase,
   searchQuery,
   onSearchQueryChange,
+  onStart,
 }: HeroSearchProps) {
   const [isFocused, setIsFocused] = useState(false);
 
@@ -74,15 +76,15 @@ export function HeroSearch({
           {/* Left Column: Headline + Interactive Case Search */}
           <div className="lg:col-span-7">
             <div className="hero-rise inline-flex items-center gap-2.5 rounded-full border border-white/15 bg-white/[0.06] px-4 py-1.5 backdrop-blur-sm">
-              <span className="gold-dot-pulse h-2 w-2 rounded-full bg-[#F5C531]" />
-              <span className="font-mono-eyebrow text-[10.5px] font-semibold tracking-[0.2em] text-[#F5C531] uppercase">
+              <span className="gold-dot-pulse h-2 w-2 rounded-full bg-[#E5A910]" />
+              <span className="font-mono-eyebrow text-[10.5px] font-semibold tracking-[0.2em] text-[#E5A910] uppercase">
                 {FIRM_CONFIG.brandName} · Estudio Jurídico · Perú
               </span>
             </div>
 
             <h1 className="hero-rise-1 font-serif-editorial mt-5 text-[clamp(40px,5.1vw,70px)] leading-[1.01] font-medium tracking-[-0.015em] text-white">
               Defensa legal clara, cercana y{' '}
-              <em className="italic text-[#F5C531]">efectiva</em> para tus derechos.
+              <em className="italic text-[#E5A910]">efectiva</em> para tus derechos.
             </h1>
 
             <p className="hero-rise-2 mt-5 max-w-[540px] text-[15.5px] leading-[1.7] text-slate-300 sm:text-[17px]">
@@ -100,7 +102,7 @@ export function HeroSearch({
               <div
                 className={`flex items-center rounded-xl border bg-white p-1.5 shadow-[0_24px_60px_rgba(0,0,0,0.45)] transition-all duration-200 ${
                   isFocused
-                    ? 'border-[#F5C531] ring-4 ring-[#F5C531]/25'
+                    ? 'border-[#E5A910] ring-4 ring-[#E5A910]/25'
                     : 'border-white/20'
                 }`}
               >
@@ -120,7 +122,7 @@ export function HeroSearch({
                   className="btn-sheen hidden shrink-0 items-center gap-1.5 rounded-lg bg-[#061830] px-5 py-3 text-xs font-bold tracking-[0.08em] text-white uppercase whitespace-nowrap transition-colors hover:bg-[#0A2447] sm:inline-flex"
                 >
                   Buscar
-                  <ArrowRight className="h-3.5 w-3.5 text-[#F5C531]" />
+                  <ArrowRight className="h-3.5 w-3.5 text-[#E5A910]" />
                 </a>
               </div>
 
@@ -137,7 +139,7 @@ export function HeroSearch({
                             className="flex w-full cursor-pointer items-center justify-between gap-3 px-4 py-3 text-left transition-colors hover:bg-[#F8FAFC]"
                           >
                             <div>
-                              <span className="font-mono-eyebrow text-[10px] font-bold tracking-wider text-[#B47B00] uppercase">
+                              <span className="font-mono-eyebrow text-[10px] font-bold tracking-wider text-[#8C6200] uppercase">
                                 {item.category}
                               </span>
                               <p className="text-sm font-semibold text-[#061830]">
@@ -178,7 +180,7 @@ export function HeroSearch({
                     key={item.id}
                     type="button"
                     onClick={() => onSelectCase(item)}
-                    className="cursor-pointer rounded-full border border-white/15 bg-white/[0.06] px-3.5 py-1.5 text-xs font-semibold text-white transition-all duration-200 hover:-translate-y-0.5 hover:border-[#F5C531] hover:bg-[#E5A910] hover:text-[#061830]"
+                    className="cursor-pointer rounded-full border border-white/15 bg-white/[0.06] px-3.5 py-1.5 text-xs font-semibold text-white transition-all duration-200 hover:-translate-y-0.5 hover:border-[#E5A910] hover:bg-[#E5A910] hover:text-[#061830]"
                   >
                     {item.shortTitle}
                   </button>
@@ -186,26 +188,34 @@ export function HeroSearch({
               </div>
             </div>
 
-            {/* Utility Actions */}
-            <div className="hero-rise-3 mt-7 flex flex-wrap items-center gap-x-6 gap-y-3 text-xs text-slate-300">
+            {/* Un CTA principal + una salida secundaria. Nada más. */}
+            <div className="hero-rise-3 mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
+              <button
+                type="button"
+                onClick={onStart}
+                className="btn-gold btn-sheen cursor-pointer px-7 py-4 text-[15px]"
+              >
+                Empezar mi consulta
+                <ArrowRight className="h-4 w-4" />
+              </button>
               <a
                 href="#calculadora"
-                className="group inline-flex items-center gap-2 font-bold text-[#F5C531] transition-colors hover:text-white"
+                className="group inline-flex items-center gap-2 text-sm font-bold text-white transition-colors hover:text-[#E5A910]"
               >
-                <Calculator className="h-4 w-4" />
-                Simular pensión de alimentos
+                <Calculator className="h-4 w-4 text-[#E5A910]" />
+                ¿Es por alimentos? Calcula tu pensión
                 <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
               </a>
-              <span className="inline-flex items-center gap-1.5">
-                <ShieldCheck className="h-4 w-4 text-[#F5C531]" />
-                Atención en Lima y las 25 regiones
-              </span>
             </div>
+            <p className="hero-rise-3 mt-4 inline-flex items-center gap-1.5 text-xs text-slate-400">
+              <ShieldCheck className="h-3.5 w-3.5 text-[#E5A910]" />
+              Confidencial · {FIRM_CONFIG.responseTime}
+            </p>
           </div>
 
           {/* Right Column: Official Studio Portrait of Edgard Cuyubamba ("La hora de tus DERECHOS") */}
           <div className="hero-rise-2 flex justify-center lg:col-span-5 lg:justify-end">
-            <div className="portrait-card relative w-full max-w-[390px] overflow-hidden rounded-2xl border border-[#F5C531]/35 bg-[#0A2447] shadow-[0_30px_75px_rgba(0,0,0,0.5)]">
+            <div className="portrait-card relative w-full max-w-[390px] overflow-hidden rounded-2xl border border-[#E5A910]/35 bg-[#0A2447] shadow-[0_30px_75px_rgba(0,0,0,0.5)]">
               <div className="aspect-[3/4] w-full overflow-hidden">
                 <img
                   src="/images/edgard-estudio-retrato.jpg"
@@ -215,14 +225,15 @@ export function HeroSearch({
               </div>
               <div className="flex items-center justify-between gap-3 border-t border-white/12 bg-[#061830]/95 px-5 py-3.5">
                 <div className="flex items-center gap-2.5">
-                  <Sparkles className="h-4 w-4 shrink-0 text-[#F5C531]" />
+                  <Sparkles className="h-4 w-4 shrink-0 text-[#E5A910]" />
                   <div>
                     <p className="text-xs font-bold text-white">Abogado Edgard Cuyubamba</p>
                     <p className="text-[11px] text-slate-300">Atención directa por WhatsApp</p>
                   </div>
                 </div>
-                <span className="rounded-full bg-emerald-500/15 px-2.5 py-1 text-[10.5px] font-bold text-emerald-400">
-                  En línea
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-[#E5A910]/15 px-2.5 py-1 text-[10.5px] font-bold text-[#E5A910]">
+                  <span className="gold-dot-pulse h-1.5 w-1.5 rounded-full bg-[#E5A910]" />
+                  Atiende hoy
                 </span>
               </div>
             </div>
@@ -235,19 +246,19 @@ export function HeroSearch({
         <div className="mx-auto grid max-w-[1260px] grid-cols-1 divide-y divide-white/10 px-5 sm:grid-cols-3 sm:divide-x sm:divide-y-0 sm:px-8">
           <div className="flex items-center justify-between py-4 sm:pr-6">
             <span className="text-xs text-slate-400">Cobertura Nacional</span>
-            <span className="font-serif-editorial text-xl font-bold text-[#F5C531]">
+            <span className="font-serif-editorial text-xl font-bold text-[#E5A910]">
               25 Regiones
             </span>
           </div>
           <div className="flex items-center justify-between py-4 sm:px-6">
-            <span className="text-xs text-slate-400">Tasas Judiciales en Alimentos</span>
-            <span className="font-serif-editorial text-xl font-bold text-[#F5C531]">
-              Exonerado (S/ 0)
+            <span className="text-xs text-slate-400">Tasas judiciales en alimentos</span>
+            <span className="font-serif-editorial text-xl font-bold whitespace-nowrap text-[#E5A910]">
+              S/ 0
             </span>
           </div>
           <div className="flex items-center justify-between py-4 sm:pl-6">
             <span className="text-xs text-slate-400">WhatsApp Directo</span>
-            <span className="font-serif-editorial text-xl font-bold text-[#F5C531]">
+            <span className="font-serif-editorial text-xl font-bold text-[#E5A910]">
               {FIRM_CONFIG.whatsappDisplay}
             </span>
           </div>

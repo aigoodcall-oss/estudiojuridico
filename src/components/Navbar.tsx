@@ -1,6 +1,14 @@
-import { Menu, MessageCircle, X } from 'lucide-react';
+import { ArrowRight, Menu, Phone, X } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { buildWhatsAppUrl, FIRM_CONFIG } from '../config/firm';
+
+const NAV_ITEMS = [
+  { href: '#como-funciona', label: 'Cómo funciona' },
+  { href: '#casos', label: 'Casos y requisitos' },
+  { href: '#calculadora', label: 'Pensión de alimentos' },
+  { href: '#edgard', label: 'Sobre Edgard' },
+  { href: '#preguntas', label: 'Preguntas' },
+];
 
 interface NavbarProps {
   onQuickConsult: () => void;
@@ -27,7 +35,7 @@ export function Navbar({ onQuickConsult }: NavbarProps) {
     <header className="sticky top-0 z-50 border-b border-slate-200/80 bg-white/95 backdrop-blur-md">
       {/* 2px Gold Scroll Progress Bar */}
       <div
-        className="absolute top-0 left-0 h-[2px] bg-gradient-to-r from-[#061830] via-[#E5A910] to-[#F5C531] transition-[width] duration-75"
+        className="absolute top-0 left-0 h-[2px] bg-gradient-to-r from-[#061830] via-[#E5A910] to-[#E5A910] transition-[width] duration-75"
         style={{ width: `${progress}%` }}
       />
 
@@ -45,58 +53,50 @@ export function Navbar({ onQuickConsult }: NavbarProps) {
             <span className="font-serif-editorial block text-[21px] font-bold tracking-tight text-[#061830] whitespace-nowrap">
               {FIRM_CONFIG.brandName}
             </span>
-            <span className="font-mono-eyebrow mt-0.5 block text-[9.5px] font-bold tracking-[0.2em] text-[#B47B00] uppercase whitespace-nowrap">
+            <span className="font-mono-eyebrow mt-0.5 block text-[9.5px] font-bold tracking-[0.2em] text-[#8C6200] uppercase whitespace-nowrap">
               {FIRM_CONFIG.subtitle} · Perú
             </span>
           </div>
         </a>
 
-        {/* Single-line Nav */}
-        <nav className="hidden items-center gap-7 lg:flex">
-          <a
-            href="#calculadora"
-            className="text-[13.5px] font-semibold text-slate-600 whitespace-nowrap transition-colors hover:text-[#061830]"
-          >
-            Simulador de Alimentos
-          </a>
-          <a
-            href="#casos"
-            className="text-[13.5px] font-semibold text-slate-600 whitespace-nowrap transition-colors hover:text-[#061830]"
-          >
-            Casos y Requisitos
-          </a>
-          <a
-            href="#edgard"
-            className="text-[13.5px] font-semibold text-slate-600 whitespace-nowrap transition-colors hover:text-[#061830]"
-          >
-            Sobre Edgard
-          </a>
-          <a
-            href="#formulario-caso"
-            className="text-[13.5px] font-semibold text-slate-600 whitespace-nowrap transition-colors hover:text-[#061830]"
-          >
-            Formulario
-          </a>
+        {/* Nav en el mismo orden que la página: nadie se pierde */}
+        <nav className="hidden items-center gap-5 xl:flex">
+          {NAV_ITEMS.map((item) => (
+            <a
+              key={item.href}
+              href={item.href}
+              className="text-[13.5px] font-semibold whitespace-nowrap text-slate-600 transition-colors hover:text-[#061830]"
+            >
+              {item.label}
+            </a>
+          ))}
         </nav>
 
-        {/* Actions */}
-        <div className="hidden shrink-0 items-center gap-2.5 sm:flex">
+        {/* Un solo CTA */}
+        <div className="ml-auto hidden shrink-0 items-center gap-4 sm:flex xl:ml-0">
           <a
             href={directWa}
             target="_blank"
             rel="noopener noreferrer"
-            className="btn-sheen inline-flex items-center gap-2 rounded-xl bg-[#059669] px-4 py-2.5 text-xs font-bold text-white whitespace-nowrap shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#047857]"
+            className="hidden items-center gap-1.5 text-[13px] font-bold whitespace-nowrap text-[#061830] transition-colors hover:text-[#8C6200] 2xl:inline-flex"
           >
-            <MessageCircle className="h-4 w-4" />
+            <Phone className="h-3.5 w-3.5 text-[#E5A910]" />
             {FIRM_CONFIG.whatsappDisplay}
           </a>
+          <button
+            type="button"
+            onClick={onQuickConsult}
+            className="btn-gold btn-sheen cursor-pointer px-5 py-2.5 text-[13px] whitespace-nowrap"
+          >
+            Empezar mi consulta
+            <ArrowRight className="h-4 w-4" />
+          </button>
         </div>
-
         {/* Mobile Menu Button */}
         <button
           type="button"
           onClick={() => setMenuOpen((prev) => !prev)}
-          className="inline-flex items-center justify-center rounded-lg border border-slate-200 p-2 text-[#061830] lg:hidden"
+          className="inline-flex items-center justify-center rounded-lg border border-slate-200 p-2 text-[#061830] xl:hidden"
           aria-label="Abrir menú"
         >
           {menuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
@@ -105,15 +105,9 @@ export function Navbar({ onQuickConsult }: NavbarProps) {
 
       {/* Mobile Drawer */}
       {menuOpen && (
-        <div className="border-t border-slate-200 bg-white px-5 py-4 shadow-lg lg:hidden">
+        <div className="border-t border-slate-200 bg-white px-5 py-4 shadow-lg xl:hidden">
           <div className="flex flex-col gap-1">
-            {[
-              { href: '#calculadora', label: 'Simulador de Alimentos' },
-              { href: '#casos', label: 'Casos y Requisitos' },
-              { href: '#edgard', label: 'Sobre Edgard Cuyubamba' },
-              { href: '#formulario-caso', label: 'Llenar Formulario' },
-              { href: '#preguntas', label: 'Preguntas Frecuentes' },
-            ].map((item) => (
+            {NAV_ITEMS.map((item) => (
               <a
                 key={item.href}
                 href={item.href}
@@ -129,9 +123,9 @@ export function Navbar({ onQuickConsult }: NavbarProps) {
                 setMenuOpen(false);
                 onQuickConsult();
               }}
-              className="mt-2 inline-flex items-center justify-center gap-2 rounded-xl bg-[#061830] px-4 py-3 text-sm font-bold text-white"
+              className="btn-gold mt-2 px-4 py-3 text-sm"
             >
-              Iniciar consulta ahora
+              Empezar mi consulta
             </button>
           </div>
         </div>
