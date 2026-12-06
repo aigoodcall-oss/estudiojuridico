@@ -30,8 +30,8 @@ export const SERVICE_STYLE: Record<string, ServiceStyle> = {
   'demanda-alimentos': {
     icon: Baby,
     line: 'Aunque el padre no esté en planilla. Sin tasas judiciales.',
-    photo: '/images/edgard-familias-felices.jpg',
-    focus: '50% 25%',
+    photo: '/images/svc-alimentos.jpg',
+    focus: '50% 35%',
     color: '#E4572E',
   },
   'incumplimiento-redam': {
@@ -43,14 +43,13 @@ export const SERVICE_STYLE: Record<string, ServiceStyle> = {
   'sucesion-intestada': {
     icon: Landmark,
     line: 'Herencia sin testamento, por notaría o juzgado.',
-    photo: '/images/edgard-familia-horizontal.jpg',
-    focus: '60% 30%',
+    photo: '/images/svc-sucesion.jpg',
     color: '#6A4C93',
   },
   'minuta-compraventa': {
     icon: FileText,
     line: 'Compra o venta de casa, terreno o vehículo.',
-    photo: '/images/contract-signing.jpg',
+    photo: '/images/svc-minuta.jpg',
     color: '#0F8B8D',
   },
   'cartas-notariales': {
@@ -62,27 +61,25 @@ export const SERVICE_STYLE: Record<string, ServiceStyle> = {
   'aumento-reduccion-alimentos': {
     icon: Scale,
     line: 'Subir, bajar o dejar de pagar una pensión.',
-    photo: '/images/edgard-pareja.jpg',
-    focus: '50% 30%',
+    photo: '/images/svc-pension.jpg',
     color: '#D1495B',
   },
   divorcio: {
     icon: HeartCrack,
     line: 'Rápido por mutuo acuerdo o por causal.',
-    photo: '/images/partners-consultation.jpg',
+    photo: '/images/svc-divorcio.jpg',
     color: '#8E3B6E',
   },
   'tenencia-visitas': {
     icon: Users,
     line: 'Custodia de tus hijos y régimen de visitas.',
-    photo: '/images/edgard-calle.jpg',
-    focus: '50% 30%',
+    photo: '/images/svc-tenencia.jpg',
     color: '#A0522D',
   },
   'desalojo-inmobiliario': {
     icon: KeyRound,
     line: 'Recupera tu casa o local de inquilinos.',
-    photo: '/images/hero-architecture.jpg',
+    photo: '/images/svc-desalojo.jpg',
     color: '#6B7F1A',
   },
   'defensa-penal': {
@@ -94,8 +91,8 @@ export const SERVICE_STYLE: Record<string, ServiceStyle> = {
   'derecho-laboral': {
     icon: Briefcase,
     line: 'Despido, beneficios sociales y CTS impagos.',
-    photo: '/images/edgard-mototaxi.jpg',
-    focus: '40% 40%',
+    photo: '/images/svc-laboral.jpg',
+    focus: '50% 30%',
     color: '#1D7FA8',
   },
   'otro-caso': {
