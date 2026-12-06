@@ -1,6 +1,7 @@
-import { ArrowRight, Search } from 'lucide-react';
+import { ArrowRight, Calculator, CheckCircle2, Search } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { LEGAL_CASES, LegalCase } from '../data/cases';
+import { FIRM_CONFIG } from '../config/firm';
 
 interface HeroSearchProps {
   onSelectCase: (legalCase: LegalCase) => void;
@@ -8,11 +9,12 @@ interface HeroSearchProps {
   onSearchQueryChange: (value: string) => void;
 }
 
-const TRIAGE_CASE_IDS = [
+const QUICK_IDS = [
   'demanda-alimentos',
   'sucesion-intestada',
   'minuta-compraventa',
   'cartas-notariales',
+  'incumplimiento-redam',
 ];
 
 export function HeroSearch({
@@ -22,9 +24,9 @@ export function HeroSearch({
 }: HeroSearchProps) {
   const [isFocused, setIsFocused] = useState(false);
 
-  const triageCases = useMemo(
+  const quickCases = useMemo(
     () =>
-      TRIAGE_CASE_IDS.map((id) => LEGAL_CASES.find((c) => c.id === id)).filter(
+      QUICK_IDS.map((id) => LEGAL_CASES.find((c) => c.id === id)).filter(
         (c): c is LegalCase => Boolean(c)
       ),
     []
@@ -48,93 +50,42 @@ export function HeroSearch({
   return (
     <section
       id="inicio"
-      className="relative flex min-h-[88vh] flex-col justify-between overflow-hidden bg-[#061830] pt-[76px] text-white"
+      className="relative overflow-hidden bg-[#F7F6F2] py-12 sm:py-16 lg:py-20"
     >
-      {/* Full-Bleed Architectural Boardroom Photography */}
-      <div className="absolute inset-0">
-        <img
-          src="/images/hero-architecture.jpg"
-          alt="Estudio Jurídico Cuyubamba Legal"
-          className="h-full w-full object-cover object-center"
-        />
-        <div
-          className="absolute inset-0"
-          style={{
-            background:
-              'linear-gradient(105deg, rgba(6, 24, 48, 0.92) 0%, rgba(6, 24, 48, 0.78) 52%, rgba(6, 24, 48, 0.64) 100%)',
-          }}
-        />
-      </div>
-
-      {/* Main Content */}
-      <div className="relative mx-auto flex w-full max-w-[1320px] flex-1 items-center px-5 py-16 sm:px-8 lg:py-20">
-        <div className="grid w-full items-center gap-12 lg:grid-cols-12 lg:gap-14">
-          {/* Left: Editorial Authority Statement */}
-          <div className="lg:col-span-7">
-            <div className="flex items-center gap-3">
-              <span className="h-[1px] w-8 bg-[#C59624]" />
-              <span className="font-mono-eyebrow text-[11px] font-medium tracking-[0.22em] text-[#DEB545] uppercase">
-                Cuyubamba Legal · Estudio Jurídico · Perú
-              </span>
+      <div className="mx-auto max-w-[1240px] px-5 sm:px-8">
+        <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
+          {/* Left: Clear Value Proposition + Instant Case Search */}
+          <div className="lg:col-span-6">
+            <div className="inline-flex items-center gap-2 rounded-full border border-[#061830]/12 bg-white px-3.5 py-1.5 text-[11px] font-bold tracking-[0.14em] text-[#061830] uppercase shadow-xs">
+              <span className="h-2 w-2 rounded-full bg-[#C59624]" />
+              Atención legal directa en todo el Perú
             </div>
 
-            <h1 className="font-serif-editorial mt-6 text-[clamp(42px,5.4vw,76px)] leading-[1.02] font-medium tracking-[-0.015em] text-white">
-              Defensa jurídica de <em className="italic text-[#E5C158]">rigor</em> y
-              orientación directa para tu caso.
+            <h1 className="font-serif-editorial mt-5 text-[clamp(36px,4.5vw,60px)] leading-[1.04] font-semibold tracking-[-0.015em] text-[#061830]">
+              Defensa legal clara, cercana y{' '}
+              <em className="italic text-[#A87D16]">sin rodeos</em> para tu familia.
             </h1>
 
-            <p className="mt-6 max-w-[560px] text-[16px] leading-[1.7] text-white/75 sm:text-[17px]">
-              Atendemos procesos de derecho de familia, sucesiones intestadas, minutas de
-              compraventa, cartas notariales y litigios en todo el Perú. Selecciona tu caso,
-              completa tu ficha en un minuto y conversa directamente con un abogado por WhatsApp.
+            <p className="mt-4 max-w-[540px] text-[15.5px] leading-[1.65] text-[#4B596E] sm:text-[16.5px]">
+              Con <strong className="font-semibold text-[#061830]">{FIRM_CONFIG.founder}</strong>{' '}
+              y el equipo de <strong className="font-semibold text-[#061830]">Cuyubamba Legal</strong>,
+              buscas tu caso, llenas tu ficha en 1 minuto y pasas directo a nuestro WhatsApp (
+              {FIRM_CONFIG.whatsappDisplay}) con todo listo.
             </p>
 
-            <div className="mt-9 flex flex-wrap items-center gap-4">
-              <a
-                href="#formulario-caso"
-                className="group inline-flex items-center gap-3 bg-[#C59624] px-7 py-4 text-[12.5px] font-semibold tracking-[0.14em] text-[#061830] uppercase transition-colors hover:bg-[#DEB545]"
-              >
-                Iniciar consulta ahora
-                <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-              </a>
-              <a
-                href="#casos"
-                className="inline-flex items-center gap-2 border border-white/30 px-7 py-4 text-[12.5px] font-semibold tracking-[0.14em] text-white uppercase transition-colors hover:border-[#DEB545] hover:text-[#DEB545]"
-              >
-                Explorar 12 casos
-              </a>
-            </div>
-          </div>
-
-          {/* Right: Architectural Case Triage & Live Search Panel */}
-          <aside className="border border-white/15 bg-[#061830]/82 p-6 shadow-[0_30px_80px_rgba(0,0,0,0.45)] backdrop-blur-md sm:p-8 lg:col-span-5">
-            <div className="flex items-center justify-between border-b border-white/12 pb-4">
-              <span className="font-mono-eyebrow text-[11px] font-medium tracking-[0.18em] text-[#DEB545] uppercase">
-                Buscador de casos
-              </span>
-              <span className="inline-flex items-center gap-2 text-[11px] font-medium text-emerald-300">
-                <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
-                Atención en línea
-              </span>
-            </div>
-
-            <h2 className="font-serif-editorial mt-5 text-[28px] leading-tight font-medium text-white">
-              ¿Qué trámite o caso legal necesitas resolver hoy?
-            </h2>
-
-            {/* Live Search Field */}
-            <div className="relative mt-5">
+            {/* Instant Search Bar */}
+            <div className="relative mt-6">
               <label htmlFor="hero-case-search" className="sr-only">
-                Buscar caso legal
+                Buscar tu caso legal
               </label>
               <div
-                className={`flex items-center border bg-white px-3.5 transition-all ${
+                className={`flex items-center rounded-xl border bg-white p-1.5 shadow-[0_12px_32px_rgba(6,24,48,0.08)] transition-all ${
                   isFocused
-                    ? 'border-[#C59624] ring-2 ring-[#C59624]/30'
-                    : 'border-white/20'
+                    ? 'border-[#061830] ring-3 ring-[#061830]/10'
+                    : 'border-[#061830]/15'
                 }`}
               >
-                <Search className="h-4 w-4 shrink-0 text-[#4B596E]" />
+                <Search className="ml-3 h-4 w-4 shrink-0 text-[#4B596E]" />
                 <input
                   id="hero-case-search"
                   type="text"
@@ -142,14 +93,21 @@ export function HeroSearch({
                   onFocus={() => setIsFocused(true)}
                   onBlur={() => setTimeout(() => setIsFocused(false), 180)}
                   onChange={(e) => onSearchQueryChange(e.target.value)}
-                  placeholder="Escribe: alimentos, herencia, minuta, desalojo..."
-                  className="w-full bg-transparent px-3 py-3.5 text-sm text-[#061830] placeholder:text-[#7A879A] focus:outline-none"
+                  placeholder="¿Qué necesitas? Ej: alimentos, herencia, minuta, carta notarial..."
+                  className="w-full bg-transparent px-3 py-2.5 text-sm font-medium text-[#061830] placeholder:text-[#7A879A] focus:outline-none"
                 />
+                <a
+                  href="#casos"
+                  className="hidden shrink-0 items-center gap-1.5 rounded-lg bg-[#061830] px-4 py-2.5 text-xs font-bold text-white whitespace-nowrap transition-colors hover:bg-[#0C2342] sm:inline-flex"
+                >
+                  Ver casos
+                  <ArrowRight className="h-3.5 w-3.5 text-[#DEB545]" />
+                </a>
               </div>
 
-              {/* Instant Search Results */}
+              {/* Instant Dropdown */}
               {isFocused && searchQuery.trim().length > 0 && (
-                <div className="absolute inset-x-0 z-30 mt-1 border border-[#061830]/15 bg-white text-[#061830] shadow-2xl">
+                <div className="absolute inset-x-0 z-30 mt-1.5 overflow-hidden rounded-xl border border-[#061830]/15 bg-white shadow-2xl">
                   {matchingCases.length > 0 ? (
                     <ul className="divide-y divide-[#061830]/10">
                       {matchingCases.map((item) => (
@@ -160,14 +118,14 @@ export function HeroSearch({
                             className="flex w-full cursor-pointer items-center justify-between gap-3 px-4 py-3 text-left transition-colors hover:bg-[#F7F6F2]"
                           >
                             <div>
-                              <span className="font-mono-eyebrow text-[10px] font-semibold tracking-wider text-[#9E7516] uppercase">
+                              <span className="font-mono-eyebrow text-[10px] font-semibold tracking-wider text-[#A87D16] uppercase">
                                 {item.category}
                               </span>
                               <p className="text-sm font-semibold text-[#061830]">
                                 {item.title}
                               </p>
                             </div>
-                            <ArrowRight className="h-4 w-4 shrink-0 text-[#C59624]" />
+                            <ArrowRight className="h-4 w-4 shrink-0 text-[#061830]" />
                           </button>
                         </li>
                       ))}
@@ -175,14 +133,14 @@ export function HeroSearch({
                   ) : (
                     <div className="p-4 text-center">
                       <p className="text-xs text-[#4B596E]">
-                        Sin coincidencia exacta para &ldquo;{searchQuery}&rdquo;.
+                        No hay coincidencia exacta para &ldquo;{searchQuery}&rdquo;.
                       </p>
                       <button
                         type="button"
                         onMouseDown={() =>
                           handleChoose(LEGAL_CASES[LEGAL_CASES.length - 1])
                         }
-                        className="mt-2 cursor-pointer text-xs font-semibold text-[#061830] underline decoration-[#C59624] underline-offset-4"
+                        className="mt-2 cursor-pointer text-xs font-bold text-[#061830] underline decoration-[#C59624]"
                       >
                         Abrir consulta personalizada →
                       </button>
@@ -190,66 +148,83 @@ export function HeroSearch({
                   )}
                 </div>
               )}
+
+              {/* Quick Case Chips */}
+              <div className="mt-3.5 flex flex-wrap gap-2">
+                {quickCases.map((item) => (
+                  <button
+                    key={item.id}
+                    type="button"
+                    onClick={() => onSelectCase(item)}
+                    className="cursor-pointer rounded-lg border border-[#061830]/12 bg-white px-3 py-1.5 text-xs font-semibold text-[#061830] transition-colors hover:border-[#061830] hover:bg-[#061830] hover:text-white"
+                  >
+                    {item.shortTitle}
+                  </button>
+                ))}
+              </div>
             </div>
 
-            {/* 4 Flagship Direct Case Rows */}
-            <div className="mt-5 divide-y divide-white/10 border-t border-b border-white/10">
-              {triageCases.map((item, idx) => (
-                <button
-                  key={item.id}
-                  type="button"
-                  onClick={() => onSelectCase(item)}
-                  className="group flex w-full cursor-pointer items-center justify-between gap-4 py-3.5 text-left transition-colors hover:pl-1.5"
-                >
-                  <div className="flex items-baseline gap-3">
-                    <span className="font-mono-eyebrow text-[11px] text-[#DEB545]">
-                      0{idx + 1}
+            {/* Direct Action Links */}
+            <div className="mt-6 flex flex-wrap items-center gap-4 border-t border-[#061830]/10 pt-5 text-xs font-medium text-[#4B596E]">
+              <a
+                href="#calculadora"
+                className="inline-flex items-center gap-1.5 font-bold text-[#061830] underline decoration-[#C59624] decoration-2 underline-offset-4 hover:text-[#A87D16]"
+              >
+                <Calculator className="h-4 w-4 text-[#C59624]" />
+                Usar calculadora de alimentos gratis
+              </a>
+              <span className="inline-flex items-center gap-1.5">
+                <CheckCircle2 className="h-4 w-4 text-[#188F49]" />
+                Sin planilla ni tasas judiciales
+              </span>
+            </div>
+          </div>
+
+          {/* Right: Real Human Photography of Edgard Cuyubamba */}
+          <div className="lg:col-span-6">
+            <div className="overflow-hidden rounded-2xl border border-[#061830]/12 bg-[#061830] shadow-[0_24px_60px_rgba(6,24,48,0.16)]">
+              <div className="relative aspect-[16/10] w-full overflow-hidden">
+                <img
+                  src="/images/edgard-familia-horizontal.jpg"
+                  alt="Edgard Cuyubamba orientando a una familia peruana con sus documentos legales"
+                  className="h-full w-full object-cover object-top"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#061830]/80 via-transparent to-transparent" />
+                <div className="absolute right-4 bottom-4 left-4 flex items-end justify-between gap-3 text-white">
+                  <div>
+                    <span className="font-mono-eyebrow text-[10px] tracking-[0.18em] text-[#DEB545] uppercase">
+                      Abogado fundador · Trato directo
                     </span>
-                    <div>
-                      <p className="text-[14px] font-semibold text-white group-hover:text-[#DEB545]">
-                        {item.shortTitle}
-                      </p>
-                      <p className="text-[11.5px] text-white/55">{item.category}</p>
-                    </div>
+                    <p className="font-serif-editorial text-2xl font-semibold leading-tight">
+                      Edgard Cuyubamba
+                    </p>
                   </div>
-                  <ArrowRight className="h-4 w-4 shrink-0 text-white/40 transition-all group-hover:translate-x-0.5 group-hover:text-[#DEB545]" />
-                </button>
-              ))}
+                  <div className="hidden h-12 w-12 shrink-0 overflow-hidden rounded-full border-2 border-white bg-white p-0.5 sm:block">
+                    <img
+                      src="/images/logo-cuyubamba.jpg"
+                      alt="Sello Cuyubamba Legal"
+                      className="h-full w-full rounded-full object-contain"
+                    />
+                  </div>
+                </div>
+              </div>
+
+              {/* Clean 3-Stat Bar underneath Edgard's photo */}
+              <div className="grid grid-cols-3 divide-x divide-white/12 bg-[#061830] px-4 py-4 text-center text-white">
+                <div className="px-2">
+                  <p className="font-serif-editorial text-2xl font-bold text-[#DEB545]">25</p>
+                  <p className="text-[11px] text-white/75">Regiones del Perú</p>
+                </div>
+                <div className="px-2">
+                  <p className="font-serif-editorial text-2xl font-bold text-[#DEB545]">S/ 0</p>
+                  <p className="text-[11px] text-white/75">Tasas en alimentos</p>
+                </div>
+                <div className="px-2">
+                  <p className="font-serif-editorial text-2xl font-bold text-[#DEB545]">Hoy</p>
+                  <p className="text-[11px] text-white/75">Orientación WhatsApp</p>
+                </div>
+              </div>
             </div>
-
-            <p className="mt-4 text-[11.5px] text-white/55">
-              Selecciona cualquier opción para abrir el formulario con tu caso preconfigurado.
-            </p>
-          </aside>
-        </div>
-      </div>
-
-      {/* Bottom Institutional Strip */}
-      <div className="relative border-t border-white/12 bg-[#061830]/75 backdrop-blur-sm">
-        <div className="mx-auto grid max-w-[1320px] divide-y divide-white/10 px-5 sm:grid-cols-3 sm:divide-x sm:divide-y-0 sm:px-8">
-          <div className="py-4 sm:pr-6">
-            <span className="font-mono-eyebrow text-[10px] tracking-[0.2em] text-[#DEB545] uppercase">
-              Jurisdicción
-            </span>
-            <p className="mt-0.5 text-sm font-medium text-white">
-              Atención en Lima y las 25 regiones del Perú
-            </p>
-          </div>
-          <div className="py-4 sm:px-6">
-            <span className="font-mono-eyebrow text-[10px] tracking-[0.2em] text-[#DEB545] uppercase">
-              Derecho de Familia
-            </span>
-            <p className="mt-0.5 text-sm font-medium text-white">
-              Demandas de alimentos sin boletas ni tasas judiciales
-            </p>
-          </div>
-          <div className="py-4 sm:pl-6">
-            <span className="font-mono-eyebrow text-[10px] tracking-[0.2em] text-[#DEB545] uppercase">
-              Atención Directa
-            </span>
-            <p className="mt-0.5 text-sm font-medium text-white">
-              Ficha legal enviada directo al WhatsApp del estudio
-            </p>
           </div>
         </div>
       </div>

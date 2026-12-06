@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { AlimentosCalculator } from './components/AlimentosCalculator';
 import { CaseCatalog } from './components/CaseCatalog';
 import { CaseIntakeForm } from './components/CaseIntakeForm';
 import { FaqSection } from './components/FaqSection';
@@ -11,6 +12,7 @@ import { LEGAL_CASES, LegalCase } from './data/cases';
 export function App() {
   const [selectedCase, setSelectedCase] = useState<LegalCase>(LEGAL_CASES[0]);
   const [searchQuery, setSearchQuery] = useState('');
+  const [prefillDetails, setPrefillDetails] = useState('');
 
   const scrollToForm = () => {
     const el = document.getElementById('formulario-caso');
@@ -31,8 +33,14 @@ export function App() {
     }
   };
 
+  const handleStartDemandWithCalc = (summaryText: string) => {
+    setSelectedCase(LEGAL_CASES[0]);
+    setPrefillDetails(summaryText);
+    scrollToForm();
+  };
+
   return (
-    <div className="min-h-screen bg-[#F7F5F0] text-[#0F172A]">
+    <div className="min-h-screen bg-[#F7F6F2] text-[#061830]">
       <Navbar onQuickConsult={scrollToForm} />
 
       <main>
@@ -42,6 +50,8 @@ export function App() {
           onSearchQueryChange={setSearchQuery}
         />
 
+        <AlimentosCalculator onStartDemandWithCalc={handleStartDemandWithCalc} />
+
         <CaseCatalog
           selectedCaseId={selectedCase.id}
           searchQuery={searchQuery}
@@ -49,12 +59,13 @@ export function App() {
           onSelectCase={handleSelectCase}
         />
 
+        <TrustAndProcess />
+
         <CaseIntakeForm
           selectedCase={selectedCase}
           onSelectCaseById={handleSelectCaseById}
+          prefillDetails={prefillDetails}
         />
-
-        <TrustAndProcess />
 
         <FaqSection />
       </main>
