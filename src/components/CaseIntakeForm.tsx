@@ -1,11 +1,4 @@
-import {
-  Check,
-  CheckCheck,
-  Copy,
-  ExternalLink,
-  Lock,
-  Send,
-} from 'lucide-react';
+import { Check, Copy, ExternalLink, Lock, Send } from 'lucide-react';
 import { FormEvent, useEffect, useMemo, useState } from 'react';
 import { buildWhatsAppUrl, FIRM_CONFIG, PERU_REGIONS } from '../config/firm';
 import { LEGAL_CASES, LegalCase } from '../data/cases';
@@ -51,16 +44,16 @@ export function CaseIntakeForm({
 
   const formattedMessage = useMemo(() => {
     const lines: string[] = [
-      `Hola ${FIRM_CONFIG.brandName}, solicito orientación legal:`,
+      `Hola ${FIRM_CONFIG.brandName} Estudio Jurídico, solicito orientación legal:`,
       '',
-      `⚖️ *Caso:* ${selectedCase.title}`,
-      `👤 *Nombre:* ${fullName.trim() || '(Por completar)'}`,
-      `📍 *Ciudad:* ${region}`,
-      `⏱️ *Urgencia:* ${urgency}`,
+      `Caso: ${selectedCase.title}`,
+      `Nombre: ${fullName.trim() || '(Por completar)'}`,
+      `Ciudad / Región: ${region}`,
+      `Urgencia: ${urgency}`,
     ];
 
     if (phone.trim()) {
-      lines.push(`📱 *Teléfono:* ${phone.trim()}`);
+      lines.push(`Teléfono: ${phone.trim()}`);
     }
 
     const answeredQuestions = selectedCase.questions
@@ -68,14 +61,14 @@ export function CaseIntakeForm({
       .filter((item) => item.val.length > 0);
 
     if (answeredQuestions.length > 0) {
-      lines.push('', '📋 *Datos del caso:*');
+      lines.push('', 'Detalles del caso:');
       answeredQuestions.forEach((item) => {
-        lines.push(`• ${item.label} ${item.val}`);
+        lines.push(`- ${item.label} ${item.val}`);
       });
     }
 
     if (details.trim()) {
-      lines.push('', `📝 *Resumen:* ${details.trim()}`);
+      lines.push('', `Resumen: ${details.trim()}`);
     }
 
     return lines.join('\n');
@@ -94,52 +87,113 @@ export function CaseIntakeForm({
       setCopied(true);
       setTimeout(() => setCopied(false), 2200);
     } catch {
-      // ignore clipboard errors
+      // ignore
     }
   };
 
   return (
     <section
       id="formulario-caso"
-      className="scroll-mt-20 border-t border-[#DDE4EF] bg-[#F4F6FA] py-16 sm:py-24"
+      className="scroll-mt-20 bg-[#061830] py-20 text-white lg:py-28"
     >
-      <div className="mx-auto max-w-[1280px] px-5 sm:px-8">
-        {/* Heading */}
-        <div className="max-w-2xl">
-          <div className="inline-flex items-center gap-2 rounded-full border border-[#DDE4EF] bg-white px-3.5 py-1.5 text-xs font-bold text-[#061830] shadow-xs">
-            <span className="h-2 w-2 rounded-full bg-[#16A34A]" />
-            Paso 2 · Formulario directo a WhatsApp
-          </div>
-          <h2 className="font-display mt-4 text-[clamp(32px,4.2vw,56px)] leading-[0.98] font-extrabold tracking-[-0.035em] text-[#061830]">
-            Completa tu ficha y conversa ahora con un abogado.
-          </h2>
-          <p className="mt-3 text-[16px] leading-relaxed text-[#52627A]">
-            Mira en el teléfono de la derecha cómo se arma tu mensaje en tiempo real. Al enviar, se
-            abre WhatsApp listo para mandar.
-          </p>
-        </div>
+      <div className="mx-auto max-w-[1320px] px-5 sm:px-8">
+        <div className="grid items-start gap-12 lg:grid-cols-12">
+          {/* Left Column: Editorial Case Dossier & Live Summary */}
+          <div className="lg:col-span-5">
+            <div className="flex items-center gap-3">
+              <span className="h-[1px] w-8 bg-[#C59624]" />
+              <span className="font-mono-eyebrow text-[11px] font-medium tracking-[0.2em] text-[#DEB545] uppercase">
+                Paso 02 · Ficha confidencial
+              </span>
+            </div>
 
-        {/* Main Split Layout: Form + Live Phone Mockup */}
-        <div className="mt-10 grid items-start gap-10 lg:grid-cols-12">
-          {/* Left: Clean Architectural Form Card */}
+            <h2 className="font-serif-editorial mt-4 text-[clamp(34px,4vw,52px)] leading-[1.04] font-medium text-white">
+              Completa tu consulta y pasa directo a WhatsApp.
+            </h2>
+
+            <p className="mt-4 text-[15px] leading-[1.7] text-white/70">
+              Al enviar este formulario, se abrirá tu WhatsApp con la ficha estructurada para que
+              un abogado de {FIRM_CONFIG.brandName} revise tu situación de inmediato.
+            </p>
+
+            {/* Editorial Library Frame */}
+            <div className="mt-7 overflow-hidden border border-white/15">
+              <img
+                src="/images/editorial-library.jpg"
+                alt="Biblioteca jurídica de Cuyubamba Legal"
+                className="h-44 w-full object-cover object-center"
+              />
+              <div className="bg-[#0C2342] p-5">
+                <span className="font-mono-eyebrow text-[10px] tracking-[0.18em] text-[#DEB545] uppercase">
+                  Caso activo · {selectedCase.category}
+                </span>
+                <p className="font-serif-editorial mt-1 text-2xl font-medium text-white">
+                  {selectedCase.title}
+                </p>
+                <p className="mt-2 text-xs leading-relaxed text-white/70">
+                  {selectedCase.legalNote}
+                </p>
+              </div>
+            </div>
+
+            {/* Clean Structured WhatsApp Message Preview */}
+            <div className="mt-6 border border-white/15 bg-[#091D38] p-5">
+              <div className="flex items-center justify-between border-b border-white/10 pb-3">
+                <span className="font-mono-eyebrow text-[10.5px] tracking-[0.16em] text-[#DEB545] uppercase">
+                  Vista previa del mensaje a WhatsApp
+                </span>
+                <button
+                  type="button"
+                  onClick={handleCopy}
+                  className="inline-flex cursor-pointer items-center gap-1.5 text-[11px] font-medium text-white/75 transition-colors hover:text-[#DEB545]"
+                >
+                  {copied ? (
+                    <>
+                      <Check className="h-3.5 w-3.5 text-emerald-400" />
+                      Copiado
+                    </>
+                  ) : (
+                    <>
+                      <Copy className="h-3.5 w-3.5" />
+                      Copiar
+                    </>
+                  )}
+                </button>
+              </div>
+              <pre className="mt-3 max-h-48 overflow-y-auto font-sans text-xs leading-relaxed whitespace-pre-wrap text-white/80">
+                {formattedMessage}
+              </pre>
+            </div>
+          </div>
+
+          {/* Right Column: Crisp Pure White Executive Form */}
           <form
             onSubmit={handleSubmit}
-            className="rounded-[28px] border border-[#DDE4EF] bg-white p-6 shadow-[0_18px_50px_rgba(6,24,48,0.07)] sm:p-9 lg:col-span-7"
+            className="border border-white/10 bg-white p-7 text-[#061830] shadow-[0_30px_80px_rgba(0,0,0,0.35)] sm:p-10 lg:col-span-7"
           >
-            <div className="space-y-5">
-              {/* Selected Case Dropdown */}
+            <div className="border-b border-[#061830]/12 pb-5">
+              <span className="font-mono-eyebrow text-[11px] font-semibold tracking-[0.16em] text-[#9E7516] uppercase">
+                Formulario de evaluación inicial
+              </span>
+              <h3 className="font-serif-editorial mt-1 text-3xl font-semibold text-[#061830]">
+                Datos de tu caso
+              </h3>
+            </div>
+
+            <div className="mt-6 space-y-5">
+              {/* Case Selector */}
               <div>
                 <label
                   htmlFor="case-select"
-                  className="font-mono-label block text-[11px] font-bold tracking-[0.14em] text-[#52627A] uppercase"
+                  className="font-mono-eyebrow block text-[11px] font-semibold tracking-[0.14em] text-[#4B596E] uppercase"
                 >
-                  01 · Caso o trámite seleccionado *
+                  Tipo de caso o trámite *
                 </label>
                 <select
                   id="case-select"
                   value={selectedCase.id}
                   onChange={(e) => onSelectCaseById(e.target.value)}
-                  className="mt-2 w-full rounded-xl border border-[#CBD5E1] bg-[#F4F6FA] px-4 py-3.5 text-sm font-bold text-[#061830] focus:border-[#061830] focus:bg-white focus:outline-none"
+                  className="mt-2 w-full border border-[#061830]/20 bg-[#F7F6F2] px-4 py-3.5 text-sm font-semibold text-[#061830] focus:border-[#061830] focus:bg-white focus:outline-none"
                 >
                   {LEGAL_CASES.map((c) => (
                     <option key={c.id} value={c.id}>
@@ -147,15 +201,11 @@ export function CaseIntakeForm({
                     </option>
                   ))}
                 </select>
-                <p className="mt-2 text-xs text-[#52627A]">
-                  <strong className="font-semibold text-[#061830]">Nota legal:</strong>{' '}
-                  {selectedCase.legalNote}
-                </p>
               </div>
 
               {/* Dynamic Case Questions */}
               {selectedCase.questions.length > 0 && (
-                <div className="grid gap-4 rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] p-5 sm:grid-cols-2">
+                <div className="grid gap-4 border border-[#061830]/12 bg-[#F7F6F2] p-5 sm:grid-cols-2">
                   {selectedCase.questions.map((q) => (
                     <div
                       key={q.id}
@@ -165,7 +215,7 @@ export function CaseIntakeForm({
                     >
                       <label
                         htmlFor={`q-${q.id}`}
-                        className="block text-xs font-bold text-[#061830]"
+                        className="block text-xs font-semibold text-[#061830]"
                       >
                         {q.label}
                       </label>
@@ -179,7 +229,7 @@ export function CaseIntakeForm({
                               [q.id]: e.target.value,
                             }))
                           }
-                          className="mt-1.5 w-full rounded-xl border border-[#CBD5E1] bg-white px-3.5 py-2.5 text-sm text-[#061830] focus:border-[#061830] focus:outline-none"
+                          className="mt-1.5 w-full border border-[#061830]/20 bg-white px-3.5 py-2.5 text-sm text-[#061830] focus:border-[#061830] focus:outline-none"
                         >
                           {q.options.map((opt) => (
                             <option key={opt} value={opt}>
@@ -199,7 +249,7 @@ export function CaseIntakeForm({
                             }))
                           }
                           placeholder={q.placeholder || 'Escribe aquí...'}
-                          className="mt-1.5 w-full rounded-xl border border-[#CBD5E1] bg-white px-3.5 py-2.5 text-sm text-[#061830] placeholder:text-[#94A3B8] focus:border-[#061830] focus:outline-none"
+                          className="mt-1.5 w-full border border-[#061830]/20 bg-white px-3.5 py-2.5 text-sm text-[#061830] placeholder:text-[#7A879A] focus:border-[#061830] focus:outline-none"
                         />
                       )}
                     </div>
@@ -212,9 +262,9 @@ export function CaseIntakeForm({
                 <div>
                   <label
                     htmlFor="full-name"
-                    className="font-mono-label block text-[11px] font-bold tracking-[0.14em] text-[#52627A] uppercase"
+                    className="font-mono-eyebrow block text-[11px] font-semibold tracking-[0.14em] text-[#4B596E] uppercase"
                   >
-                    02 · Tu nombre completo *
+                    Nombre completo *
                   </label>
                   <input
                     id="full-name"
@@ -223,22 +273,22 @@ export function CaseIntakeForm({
                     value={fullName}
                     onChange={(e) => setFullName(e.target.value)}
                     placeholder="Ej: María Pérez Quispe"
-                    className="mt-2 w-full rounded-xl border border-[#CBD5E1] bg-white px-4 py-3 text-sm font-medium text-[#061830] placeholder:text-[#94A3B8] focus:border-[#061830] focus:outline-none"
+                    className="mt-2 w-full border border-[#061830]/20 bg-white px-4 py-3 text-sm text-[#061830] placeholder:text-[#7A879A] focus:border-[#061830] focus:outline-none"
                   />
                 </div>
 
                 <div>
                   <label
                     htmlFor="region-select"
-                    className="font-mono-label block text-[11px] font-bold tracking-[0.14em] text-[#52627A] uppercase"
+                    className="font-mono-eyebrow block text-[11px] font-semibold tracking-[0.14em] text-[#4B596E] uppercase"
                   >
-                    03 · Ciudad / Región *
+                    Ciudad / Región *
                   </label>
                   <select
                     id="region-select"
                     value={region}
                     onChange={(e) => setRegion(e.target.value)}
-                    className="mt-2 w-full rounded-xl border border-[#CBD5E1] bg-white px-4 py-3 text-sm font-medium text-[#061830] focus:border-[#061830] focus:outline-none"
+                    className="mt-2 w-full border border-[#061830]/20 bg-white px-4 py-3 text-sm text-[#061830] focus:border-[#061830] focus:outline-none"
                   >
                     {PERU_REGIONS.map((r) => (
                       <option key={r} value={r}>
@@ -249,12 +299,12 @@ export function CaseIntakeForm({
                 </div>
               </div>
 
-              {/* Phone + Urgency */}
+              {/* Phone & Urgency */}
               <div className="grid gap-4 sm:grid-cols-2">
                 <div>
                   <label
                     htmlFor="phone-input"
-                    className="font-mono-label block text-[11px] font-bold tracking-[0.14em] text-[#52627A] uppercase"
+                    className="font-mono-eyebrow block text-[11px] font-semibold tracking-[0.14em] text-[#4B596E] uppercase"
                   >
                     Celular (opcional)
                   </label>
@@ -264,15 +314,15 @@ export function CaseIntakeForm({
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
                     placeholder="Ej: 987 654 321"
-                    className="mt-2 w-full rounded-xl border border-[#CBD5E1] bg-white px-4 py-3 text-sm font-medium text-[#061830] placeholder:text-[#94A3B8] focus:border-[#061830] focus:outline-none"
+                    className="mt-2 w-full border border-[#061830]/20 bg-white px-4 py-3 text-sm text-[#061830] placeholder:text-[#7A879A] focus:border-[#061830] focus:outline-none"
                   />
                 </div>
 
                 <div>
-                  <span className="font-mono-label block text-[11px] font-bold tracking-[0.14em] text-[#52627A] uppercase">
-                    Urgencia del caso
+                  <span className="font-mono-eyebrow block text-[11px] font-semibold tracking-[0.14em] text-[#4B596E] uppercase">
+                    Nivel de urgencia
                   </span>
-                  <div className="mt-2 grid grid-cols-3 gap-1.5">
+                  <div className="mt-2 grid grid-cols-3 gap-2">
                     {URGENCY_OPTIONS.map((opt) => {
                       const active = urgency === opt;
                       return (
@@ -280,10 +330,10 @@ export function CaseIntakeForm({
                           key={opt}
                           type="button"
                           onClick={() => setUrgency(opt)}
-                          className={`cursor-pointer rounded-xl border px-2 py-2.5 text-center text-xs font-bold transition-all ${
+                          className={`cursor-pointer border px-2 py-2.5 text-center text-xs font-semibold transition-colors ${
                             active
                               ? 'border-[#061830] bg-[#061830] text-white'
-                              : 'border-[#CBD5E1] bg-white text-[#35465E] hover:border-[#061830]'
+                              : 'border-[#061830]/20 bg-white text-[#4B596E] hover:border-[#061830]'
                           }`}
                         >
                           {opt.split(' ')[0]}
@@ -294,53 +344,53 @@ export function CaseIntakeForm({
                 </div>
               </div>
 
-              {/* Brief */}
+              {/* Case Summary */}
               <div>
                 <label
                   htmlFor="case-details"
-                  className="font-mono-label block text-[11px] font-bold tracking-[0.14em] text-[#52627A] uppercase"
+                  className="font-mono-eyebrow block text-[11px] font-semibold tracking-[0.14em] text-[#4B596E] uppercase"
                 >
-                  04 · Cuéntanos brevemente tu caso
+                  Breve resumen de tu situación
                 </label>
                 <textarea
                   id="case-details"
                   rows={3}
                   value={details}
                   onChange={(e) => setDetails(e.target.value)}
-                  placeholder="Describe en pocas líneas qué pasó o qué documentos tienes..."
-                  className="mt-2 w-full resize-none rounded-xl border border-[#CBD5E1] bg-white px-4 py-3 text-sm text-[#061830] placeholder:text-[#94A3B8] focus:border-[#061830] focus:outline-none"
+                  placeholder="Describe brevemente qué ocurrió, desde cuándo o qué documentos tienes..."
+                  className="mt-2 w-full resize-none border border-[#061830]/20 bg-white px-4 py-3 text-sm text-[#061830] placeholder:text-[#7A879A] focus:border-[#061830] focus:outline-none"
                 />
               </div>
 
               {/* Submit Button */}
               <button
                 type="submit"
-                className="flex w-full cursor-pointer items-center justify-center gap-2.5 rounded-2xl bg-[#16A34A] px-6 py-4 text-[15px] font-extrabold text-white shadow-[0_14px_30px_rgba(22,163,74,0.28)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#15803D]"
+                className="flex w-full cursor-pointer items-center justify-center gap-2.5 bg-[#188F49] px-6 py-4 text-[13px] font-semibold tracking-[0.14em] text-white uppercase transition-colors hover:bg-[#13743B]"
               >
-                <Send className="h-5 w-5" />
-                Abrir WhatsApp con mi consulta lista
+                <Send className="h-4 w-4" />
+                Enviar ficha por WhatsApp
               </button>
 
-              <p className="flex items-center justify-center gap-1.5 text-xs text-[#64748B]">
-                <Lock className="h-3.5 w-3.5 text-[#061830]" />
-                Consulta 100% confidencial · {FIRM_CONFIG.schedule}
+              <p className="flex items-center justify-center gap-2 text-xs text-[#64748B]">
+                <Lock className="h-3.5 w-3.5 text-[#9E7516]" />
+                Atención confidencial · {FIRM_CONFIG.schedule}
               </p>
 
               {/* Post-Submit Fallback */}
               {submittedUrl && (
-                <div className="rounded-2xl border border-emerald-200 bg-emerald-50 p-4 text-sm text-emerald-950">
-                  <p className="font-bold">
-                    ¡Listo! Se abrió WhatsApp con tu consulta estructurada.
+                <div className="border border-emerald-700/25 bg-emerald-50 p-4 text-sm text-emerald-950">
+                  <p className="font-semibold">
+                    Tu ficha se abrió en WhatsApp en una nueva pestaña.
                   </p>
-                  <p className="mt-1 text-xs text-emerald-800">
-                    Si tu navegador bloqueó la pestaña emergente, ábrela manualmente aquí:
+                  <p className="mt-1 text-xs text-emerald-900">
+                    Si tu navegador bloqueó la ventana emergente, ábrela directamente aquí:
                   </p>
                   <div className="mt-3 flex flex-wrap gap-2">
                     <a
                       href={submittedUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 rounded-full bg-emerald-700 px-4 py-2 text-xs font-bold text-white hover:bg-emerald-800"
+                      className="inline-flex items-center gap-1.5 bg-[#188F49] px-4 py-2 text-xs font-semibold tracking-wider text-white uppercase hover:bg-[#13743B]"
                     >
                       Abrir WhatsApp
                       <ExternalLink className="h-3.5 w-3.5" />
@@ -348,7 +398,7 @@ export function CaseIntakeForm({
                     <button
                       type="button"
                       onClick={handleCopy}
-                      className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-emerald-300 bg-white px-4 py-2 text-xs font-bold text-emerald-900"
+                      className="inline-flex cursor-pointer items-center gap-1.5 border border-[#061830]/20 bg-white px-4 py-2 text-xs font-semibold tracking-wider text-[#061830] uppercase"
                     >
                       <Copy className="h-3.5 w-3.5" />
                       {copied ? 'Copiado' : 'Copiar mensaje'}
@@ -358,75 +408,6 @@ export function CaseIntakeForm({
               )}
             </div>
           </form>
-
-          {/* Right: Realistic Live WhatsApp Phone Mockup (Psyches AI style) */}
-          <div className="flex flex-col items-center lg:col-span-5">
-            <div className="w-full max-w-[350px] rounded-[42px] border-[10px] border-[#061830] bg-[#061830] p-1.5 shadow-[0_36px_80px_rgba(6,24,48,0.22)]">
-              <div className="flex h-[560px] flex-col overflow-hidden rounded-[32px] bg-[#EFEAE2]">
-                {/* WhatsApp Top Bar */}
-                <div className="flex items-center gap-3 bg-[#061830] px-4 py-3.5 text-white">
-                  <div className="h-10 w-10 shrink-0 overflow-hidden rounded-full bg-white p-0.5">
-                    <img
-                      src="/images/logo-cuyubamba.jpg"
-                      alt="Cuyubamba Legal"
-                      className="h-full w-full rounded-full object-contain"
-                    />
-                  </div>
-                  <div className="min-w-0 flex-1">
-                    <p className="truncate text-sm font-bold leading-tight">
-                      {FIRM_CONFIG.brandName}
-                    </p>
-                    <p className="mt-0.5 flex items-center gap-1.5 text-[11px] text-emerald-400">
-                      <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
-                      En línea · Abogado de turno
-                    </p>
-                  </div>
-                </div>
-
-                {/* Chat Body */}
-                <div className="flex flex-1 flex-col gap-3 overflow-y-auto p-4">
-                  {/* Firm welcome bubble */}
-                  <div className="max-w-[85%] self-start rounded-2xl rounded-tl-sm bg-white px-3.5 py-2.5 text-xs leading-relaxed text-[#061830] shadow-xs">
-                    Hola 👋 Bienvenido a <strong>{FIRM_CONFIG.brandName}</strong>. Envíanos tu
-                    ficha y te orientamos hoy mismo.
-                  </div>
-
-                  {/* Live User Message Bubble */}
-                  <div className="ml-auto max-w-[92%] rounded-2xl rounded-tr-sm bg-[#D9FDD3] px-3.5 py-3 text-[12px] leading-relaxed whitespace-pre-wrap text-[#111B21] shadow-xs">
-                    {formattedMessage}
-                    <div className="mt-1.5 flex items-center justify-end gap-1 text-[10px] text-[#667781]">
-                      <span>Ahora</span>
-                      <CheckCheck className="h-3.5 w-3.5 text-[#53BDEB]" />
-                    </div>
-                  </div>
-                </div>
-
-                {/* Bottom Mockup Bar */}
-                <div className="flex items-center justify-between gap-2 border-t border-black/5 bg-[#F0F2F5] px-3.5 py-2.5">
-                  <span className="text-[11px] font-medium text-[#667781]">
-                    Mensaje listo para enviar
-                  </span>
-                  <button
-                    type="button"
-                    onClick={handleCopy}
-                    className="inline-flex cursor-pointer items-center gap-1 rounded-full bg-white px-3 py-1 text-[11px] font-bold text-[#061830] shadow-xs hover:bg-[#061830] hover:text-white"
-                  >
-                    {copied ? (
-                      <>
-                        <Check className="h-3 w-3 text-emerald-500" />
-                        Copiado
-                      </>
-                    ) : (
-                      <>
-                        <Copy className="h-3 w-3" />
-                        Copiar
-                      </>
-                    )}
-                  </button>
-                </div>
-              </div>
-            </div>
-          </div>
         </div>
       </div>
     </section>

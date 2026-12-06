@@ -1,4 +1,4 @@
-import { ArrowRight, Menu, X } from 'lucide-react';
+import { Menu, X } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { FIRM_CONFIG } from '../config/firm';
 
@@ -9,138 +9,145 @@ interface NavbarProps {
 export function Navbar({ onQuickConsult }: NavbarProps) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [progress, setProgress] = useState(0);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 18);
+    const onScroll = () => {
+      const y = window.scrollY;
+      setScrolled(y > 36);
+      const docHeight =
+        document.documentElement.scrollHeight - window.innerHeight;
+      setProgress(docHeight > 0 ? Math.min(100, (y / docHeight) * 100) : 0);
+    };
     window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
   return (
-    <header
-      className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
-        scrolled
-          ? 'border-b border-[#DDE4EF] bg-white/90 shadow-[0_6px_28px_rgba(6,24,48,0.06)] backdrop-blur-md'
-          : 'bg-transparent'
-      }`}
-    >
-      <div className="mx-auto flex h-[78px] max-w-[1280px] items-center justify-between gap-4 px-5 sm:px-8">
-        {/* Official Cuyubamba Legal Brand */}
-        <a href="#inicio" className="group flex shrink-0 items-center gap-3">
-          <div className="h-12 w-12 shrink-0 overflow-hidden rounded-full border border-[#061830]/15 bg-white p-0.5 shadow-sm transition-transform duration-300 group-hover:scale-105">
-            <img
-              src="/images/logo-cuyubamba.jpg"
-              alt="Cuyubamba Legal - Estudio Jurídico"
-              className="h-full w-full rounded-full object-contain"
-            />
-          </div>
-          <div className="leading-none">
-            <span className="font-display block text-[19px] font-extrabold tracking-[-0.025em] text-[#061830] whitespace-nowrap">
-              {FIRM_CONFIG.brandName}
-            </span>
-            <span className="font-mono-label mt-1 block text-[10px] font-semibold tracking-[0.22em] text-[#52627A] uppercase whitespace-nowrap">
-              {FIRM_CONFIG.subtitle}
-            </span>
-          </div>
-        </a>
+    <>
+      {/* 2px Gold Scroll Progress Hairline */}
+      <div
+        className="fixed top-0 left-0 z-[60] h-[2px] bg-gradient-to-r from-[#C59624] to-[#E5C158] transition-[width] duration-75"
+        style={{ width: `${progress}%` }}
+      />
 
-        {/* Clean Single-Line Nav */}
-        <nav className="hidden items-center gap-1 lg:flex">
-          <a
-            href="#especialidades"
-            className="rounded-full px-4 py-2 text-sm font-semibold text-[#061830] whitespace-nowrap transition-colors hover:bg-[#E8EEF7]"
-          >
-            Especialidades
+      <header
+        className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
+          scrolled
+            ? 'border-b border-[#061830]/10 bg-white/95 text-[#061830] shadow-[0_8px_30px_rgba(6,24,48,0.06)] backdrop-blur-md'
+            : 'border-b border-white/10 bg-[#061830]/35 text-white backdrop-blur-sm'
+        }`}
+      >
+        <div className="mx-auto flex h-[76px] max-w-[1320px] items-center justify-between gap-6 px-5 sm:px-8">
+          {/* Official Cuyubamba Legal Brand */}
+          <a href="#inicio" className="flex shrink-0 items-center gap-3.5">
+            <div className="h-11 w-11 shrink-0 overflow-hidden rounded-full border border-[#C59624]/40 bg-white p-0.5 shadow-sm">
+              <img
+                src="/images/logo-cuyubamba.jpg"
+                alt="Cuyubamba Legal"
+                className="h-full w-full rounded-full object-contain"
+              />
+            </div>
+            <div className="leading-none">
+              <span className="font-serif-editorial block text-[21px] font-semibold tracking-[0.02em] whitespace-nowrap">
+                {FIRM_CONFIG.brandName}
+              </span>
+              <span
+                className={`font-mono-eyebrow mt-1 block text-[9.5px] font-medium tracking-[0.22em] uppercase whitespace-nowrap ${
+                  scrolled ? 'text-[#8C6A14]' : 'text-[#DEB545]'
+                }`}
+              >
+                {FIRM_CONFIG.subtitle} · Perú
+              </span>
+            </div>
           </a>
-          <a
-            href="#casos"
-            className="rounded-full px-4 py-2 text-sm font-semibold text-[#061830] whitespace-nowrap transition-colors hover:bg-[#E8EEF7]"
-          >
-            Directorio de casos
-          </a>
-          <a
-            href="#formulario-caso"
-            className="rounded-full px-4 py-2 text-sm font-semibold text-[#061830] whitespace-nowrap transition-colors hover:bg-[#E8EEF7]"
-          >
-            Formulario
-          </a>
-          <a
-            href="#preguntas"
-            className="rounded-full px-4 py-2 text-sm font-semibold text-[#061830] whitespace-nowrap transition-colors hover:bg-[#E8EEF7]"
-          >
-            Preguntas
-          </a>
-        </nav>
 
-        {/* Primary CTA */}
-        <div className="hidden shrink-0 items-center gap-2.5 sm:flex">
+          {/* Desktop Navigation */}
+          <nav className="hidden items-center gap-8 lg:flex">
+            {[
+              { href: '#especialidades', label: 'Especialidades' },
+              { href: '#casos', label: 'Buscador de Casos' },
+              { href: '#formulario-caso', label: 'Consulta' },
+              { href: '#preguntas', label: 'Preguntas' },
+            ].map((item) => (
+              <a
+                key={item.href}
+                href={item.href}
+                className={`text-[13px] font-medium tracking-[0.04em] whitespace-nowrap transition-colors ${
+                  scrolled
+                    ? 'text-[#334155] hover:text-[#061830]'
+                    : 'text-white/80 hover:text-[#DEB545]'
+                }`}
+              >
+                {item.label}
+              </a>
+            ))}
+          </nav>
+
+          {/* Desktop CTA */}
+          <div className="hidden shrink-0 items-center lg:flex">
+            <button
+              type="button"
+              onClick={onQuickConsult}
+              className={`cursor-pointer border px-5 py-2.5 text-[12px] font-semibold tracking-[0.12em] uppercase whitespace-nowrap transition-all duration-200 ${
+                scrolled
+                  ? 'border-[#061830] bg-[#061830] text-white hover:bg-[#0C2342]'
+                  : 'border-[#DEB545]/75 bg-transparent text-white hover:border-[#DEB545] hover:bg-[#C59624] hover:text-[#061830]'
+              }`}
+            >
+              Consulta Confidencial
+            </button>
+          </div>
+
+          {/* Mobile Menu Button */}
           <button
             type="button"
-            onClick={onQuickConsult}
-            className="group inline-flex cursor-pointer items-center gap-2 rounded-full bg-[#061830] px-5 py-2.5 text-sm font-bold text-white whitespace-nowrap shadow-[0_10px_24px_rgba(6,24,48,0.18)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#0D2547]"
+            onClick={() => setMenuOpen((prev) => !prev)}
+            className={`inline-flex items-center justify-center border p-2 lg:hidden ${
+              scrolled
+                ? 'border-[#061830]/20 text-[#061830]'
+                : 'border-white/25 text-white'
+            }`}
+            aria-label="Abrir menú"
           >
-            Iniciar consulta
-            <ArrowRight className="h-4 w-4 text-[#F2C230] transition-transform duration-200 group-hover:translate-x-0.5" />
+            {menuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
         </div>
 
-        {/* Mobile Toggle */}
-        <button
-          type="button"
-          onClick={() => setMenuOpen((prev) => !prev)}
-          className="inline-flex items-center justify-center rounded-full border border-[#DDE4EF] bg-white p-2.5 text-[#061830] lg:hidden"
-          aria-label="Abrir menú"
-        >
-          {menuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-        </button>
-      </div>
-
-      {/* Mobile Drawer */}
-      {menuOpen && (
-        <div className="border-t border-[#DDE4EF] bg-white px-5 py-4 shadow-xl lg:hidden">
-          <div className="flex flex-col gap-1.5">
-            <a
-              href="#especialidades"
-              onClick={() => setMenuOpen(false)}
-              className="rounded-xl px-3.5 py-2.5 text-sm font-semibold text-[#061830] hover:bg-[#F4F6FA]"
-            >
-              Especialidades
-            </a>
-            <a
-              href="#casos"
-              onClick={() => setMenuOpen(false)}
-              className="rounded-xl px-3.5 py-2.5 text-sm font-semibold text-[#061830] hover:bg-[#F4F6FA]"
-            >
-              Directorio de casos
-            </a>
-            <a
-              href="#formulario-caso"
-              onClick={() => setMenuOpen(false)}
-              className="rounded-xl px-3.5 py-2.5 text-sm font-semibold text-[#061830] hover:bg-[#F4F6FA]"
-            >
-              Llenar formulario
-            </a>
-            <a
-              href="#preguntas"
-              onClick={() => setMenuOpen(false)}
-              className="rounded-xl px-3.5 py-2.5 text-sm font-semibold text-[#061830] hover:bg-[#F4F6FA]"
-            >
-              Preguntas frecuentes
-            </a>
+        {/* Mobile Drawer */}
+        {menuOpen && (
+          <div className="border-t border-[#061830]/10 bg-white px-5 py-5 text-[#061830] shadow-xl lg:hidden">
+            <div className="flex flex-col divide-y divide-[#061830]/10">
+              {[
+                { href: '#especialidades', label: 'Especialidades' },
+                { href: '#casos', label: 'Buscador de Casos' },
+                { href: '#formulario-caso', label: 'Formulario de Consulta' },
+                { href: '#preguntas', label: 'Preguntas Frecuentes' },
+              ].map((item) => (
+                <a
+                  key={item.href}
+                  href={item.href}
+                  onClick={() => setMenuOpen(false)}
+                  className="py-3 text-sm font-medium text-[#061830]"
+                >
+                  {item.label}
+                </a>
+              ))}
+            </div>
             <button
               type="button"
               onClick={() => {
                 setMenuOpen(false);
                 onQuickConsult();
               }}
-              className="mt-2 inline-flex items-center justify-center gap-2 rounded-full bg-[#061830] px-5 py-3 text-sm font-bold text-white"
+              className="mt-4 w-full bg-[#061830] px-5 py-3 text-xs font-semibold tracking-[0.14em] text-white uppercase"
             >
-              Iniciar consulta por WhatsApp
-              <ArrowRight className="h-4 w-4 text-[#F2C230]" />
+              Consulta Confidencial por WhatsApp
             </button>
           </div>
-        </div>
-      )}
-    </header>
+        )}
+      </header>
+    </>
   );
 }
