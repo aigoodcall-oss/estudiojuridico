@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { AlimentosCalculator } from './components/AlimentosCalculator';
 import { CaseCatalog } from './components/CaseCatalog';
 import { CaseIntakeForm } from './components/CaseIntakeForm';
@@ -13,6 +13,28 @@ export function App() {
   const [selectedCase, setSelectedCase] = useState<LegalCase>(LEGAL_CASES[0]);
   const [searchQuery, setSearchQuery] = useState('');
   const [prefillDetails, setPrefillDetails] = useState('');
+
+  // Smooth IntersectionObserver scroll-reveal across all sections
+  useEffect(() => {
+    const els = document.querySelectorAll('.reveal');
+    if (!('IntersectionObserver' in window)) {
+      els.forEach((el) => el.classList.add('is-visible'));
+      return;
+    }
+    const obs = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            obs.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.1, rootMargin: '0px 0px -40px 0px' }
+    );
+    els.forEach((el) => obs.observe(el));
+    return () => obs.disconnect();
+  }, []);
 
   const scrollToForm = () => {
     const el = document.getElementById('formulario-caso');
@@ -40,7 +62,7 @@ export function App() {
   };
 
   return (
-    <div className="min-h-screen bg-[#F8FAFC] text-[#061830]">
+    <div className="min-h-screen bg-white text-[#061830]">
       <Navbar onQuickConsult={scrollToForm} />
 
       <main>
@@ -50,24 +72,34 @@ export function App() {
           onSearchQueryChange={setSearchQuery}
         />
 
-        <AlimentosCalculator onStartDemandWithCalc={handleStartDemandWithCalc} />
+        <div className="reveal">
+          <AlimentosCalculator onStartDemandWithCalc={handleStartDemandWithCalc} />
+        </div>
 
-        <CaseCatalog
-          selectedCaseId={selectedCase.id}
-          searchQuery={searchQuery}
-          onSearchQueryChange={setSearchQuery}
-          onSelectCase={handleSelectCase}
-        />
+        <div className="reveal">
+          <CaseCatalog
+            selectedCaseId={selectedCase.id}
+            searchQuery={searchQuery}
+            onSearchQueryChange={setSearchQuery}
+            onSelectCase={handleSelectCase}
+          />
+        </div>
 
-        <TrustAndProcess />
+        <div className="reveal">
+          <TrustAndProcess />
+        </div>
 
-        <CaseIntakeForm
-          selectedCase={selectedCase}
-          onSelectCaseById={handleSelectCaseById}
-          prefillDetails={prefillDetails}
-        />
+        <div className="reveal">
+          <CaseIntakeForm
+            selectedCase={selectedCase}
+            onSelectCaseById={handleSelectCaseById}
+            prefillDetails={prefillDetails}
+          />
+        </div>
 
-        <FaqSection />
+        <div className="reveal">
+          <FaqSection />
+        </div>
       </main>
 
       <Footer onSelectCase={handleSelectCase} />
