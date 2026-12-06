@@ -1,53 +1,44 @@
-import { ChevronDown } from 'lucide-react';
-import { useState } from 'react';
+import { ChevronDown, MessageCircle } from 'lucide-react';
+import { buildWhatsAppUrl, FIRM_CONFIG } from '../config/firm';
 import { FAQ_ITEMS } from '../data/cases';
 
 export function FaqSection() {
-  const [openIndex, setOpenIndex] = useState<number | null>(0);
+  const wa = buildWhatsAppUrl(`Hola ${FIRM_CONFIG.brandName}, tengo una duda legal: `);
 
   return (
-    <section
-      id="preguntas"
-      className="border-t border-[#061830]/10 bg-white py-20 lg:py-28"
-    >
-      <div className="mx-auto max-w-[920px] px-5 sm:px-8">
-        <div className="flex items-center gap-3">
-          <span className="h-[1px] w-8 bg-[#E5A910]" />
-          <span className="font-mono-eyebrow text-[11px] font-medium tracking-[0.2em] text-[#8C6200] uppercase">
-            Preguntas frecuentes
-          </span>
-        </div>
-        <h2 className="font-serif-editorial mt-3 text-[clamp(32px,4vw,50px)] leading-[1.06] font-medium text-[#061830]">
-          Consultas habituales sobre trámites legales en el Perú
+    <section id="preguntas" className="scroll-mt-24 border-t border-[var(--line)] py-12 sm:py-16">
+      <div className="mx-auto max-w-[820px] px-4 sm:px-6">
+        <h2 className="font-serif-editorial text-[clamp(30px,4vw,44px)] leading-[1.05] font-semibold text-[var(--ink)]">
+          Preguntas frecuentes
         </h2>
 
-        <div className="mt-10 divide-y divide-[#061830]/12 border-t border-b border-[#061830]/12">
-          {FAQ_ITEMS.map((item, idx) => {
-            const isOpen = openIndex === idx;
-            return (
-              <div key={item.q} className="py-5">
-                <button
-                  type="button"
-                  onClick={() => setOpenIndex(isOpen ? null : idx)}
-                  className="flex w-full cursor-pointer items-center justify-between gap-4 text-left"
-                >
-                  <span className="text-[15.5px] font-semibold text-[#061830]">
-                    {item.q}
-                  </span>
-                  <ChevronDown
-                    className={`h-4 w-4 shrink-0 text-[#8C6200] transition-transform duration-200 ${
-                      isOpen ? 'rotate-180' : ''
-                    }`}
-                  />
-                </button>
-                {isOpen && (
-                  <p className="mt-3 pr-8 text-sm leading-relaxed text-[#4B596E]">
-                    {item.a}
-                  </p>
-                )}
-              </div>
-            );
-          })}
+        <div className="mt-6 divide-y divide-[var(--line)] border-y border-[var(--line)]">
+          {FAQ_ITEMS.map((item, i) => (
+            <details
+              key={item.q}
+              open={i === 0}
+              className="group py-4 [&_summary::-webkit-details-marker]:hidden"
+            >
+              <summary className="flex cursor-pointer list-none items-start justify-between gap-4 text-[15.5px] font-semibold text-[var(--ink)]">
+                {item.q}
+                <ChevronDown className="mt-1 h-4 w-4 shrink-0 text-[var(--muted)] transition-transform group-open:rotate-180" />
+              </summary>
+              <p className="mt-3 pr-6 text-[14.5px] leading-relaxed text-[var(--ink-2)]">{item.a}</p>
+            </details>
+          ))}
+        </div>
+
+        <div className="mt-6 flex flex-col items-start gap-3 rounded-2xl bg-[var(--paper)] p-5 sm:flex-row sm:items-center sm:justify-between">
+          <p className="text-[15px] font-semibold text-[var(--ink)]">¿No está tu duda? Pregúntanos directo.</p>
+          <a
+            href={wa}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn-gold w-full px-5 py-3 text-sm sm:w-auto"
+          >
+            <MessageCircle className="h-4 w-4" />
+            Preguntar por WhatsApp
+          </a>
         </div>
       </div>
     </section>

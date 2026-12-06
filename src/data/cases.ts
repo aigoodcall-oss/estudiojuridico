@@ -564,7 +564,7 @@ export const FAQ_ITEMS = [
     a: 'Sí, atendemos en todo el Perú. Gracias a la Mesa de Partes Electrónica del Poder Judicial, audiencias virtuales y coordinaciones notariales, llevamos trámites y asesorías para clientes en cualquier región del país e incluso peruanos en el extranjero.',
   },
   {
-    q: '¿Cómo funciona la consulta al llenar el formulario?',
-    a: 'Al seleccionar tu caso y completar el formulario, nuestro sistema organiza automáticamente los datos clave de tu consulta y te redirige a nuestro WhatsApp oficial con el mensaje listo para enviar. Así el abogado revisa tu situación sin hacerte perder tiempo repitiendo información.',
+    q: '¿Cómo hago mi consulta?',
+    a: 'Toca «Consultar este caso» en el servicio que necesitas. Se abre WhatsApp con el mensaje casi listo: solo pones tu nombre, tu ciudad y qué pasó. El abogado te responde ese mismo día.',
   },
 ];

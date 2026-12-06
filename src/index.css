@@ -5,9 +5,13 @@
   --navy-2: #0a2447;
   --navy-3: #123361;
   --surface: #f8fafc;
-  --paper: #ffffff;
+  --ivory: #f4efe4;
+  --paper: #fbf8f1;
   --ink: #061830;
-  --ink-2: #475569;
+  --ink-2: #3e4c60;
+  --muted: #6b7686;
+  --line: rgba(6, 24, 48, 0.1);
+  --line-strong: rgba(6, 24, 48, 0.2);
   --gold: #e5a910;
   --gold-bright: #E5A910;
   --serif: 'Cormorant Garamond', Georgia, serif;
@@ -19,7 +23,7 @@
 @layer base {
   body {
     font-family: var(--sans);
-    background-color: #ffffff;
+    background-color: var(--ivory);
     color: var(--ink);
     overflow-x: hidden;
   }
