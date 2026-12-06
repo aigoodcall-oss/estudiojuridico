@@ -1,124 +1,142 @@
-import { CheckCircle2, MapPin, MessageCircle, Scale } from 'lucide-react';
+import { ArrowRight, MapPin, MessageCircle, Scale, ShieldCheck } from 'lucide-react';
 import { buildWhatsAppUrl, FIRM_CONFIG } from '../config/firm';
+
+const GALLERY = [
+  {
+    src: '/images/edgard-familias-felices.jpg',
+    alt: 'Edgard Cuyubamba junto a madres y familias peruanas',
+    label: 'Derecho de Familia',
+    caption: 'Acompañamiento real junto a madres y familias peruanas.',
+    position: 'object-[50%_18%]',
+  },
+  {
+    src: '/images/edgard-calle.jpg',
+    alt: 'Edgard Cuyubamba explicando documentos legales en el barrio',
+    label: 'Orientación Clara',
+    caption: 'Explicamos tus derechos sin tecnicismos ni rodeos.',
+    position: 'object-[50%_20%]',
+  },
+  {
+    src: '/images/edgard-pareja.jpg',
+    alt: 'Edgard Cuyubamba revisando expedientes con vecinos',
+    label: 'Trato Directo',
+    caption: 'Revisión personal de documentos y estrategia legal.',
+    position: 'object-[50%_28%]',
+  },
+];
 
 export function TrustAndProcess() {
   const directWa = buildWhatsAppUrl(
-    `Hola ${FIRM_CONFIG.founder}, vi la página de ${FIRM_CONFIG.brandName} y quisiera consultar mi caso.`
+    `Hola ${FIRM_CONFIG.founder}, vi la web de ${FIRM_CONFIG.brandName} y quiero consultar mi caso.`
   );
 
   return (
-    <section id="edgard" className="border-t border-[#061830]/10 bg-white py-16 lg:py-22">
-      <div className="mx-auto max-w-[1240px] px-5 sm:px-8">
-        <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
-          {/* Left: Real Editorial Photo Grid of Edgard Cuyubamba with Peruvian Families */}
-          <div className="grid grid-cols-2 gap-3.5 lg:col-span-6">
-            <div className="space-y-3.5">
-              <div className="overflow-hidden rounded-2xl bg-[#061830] shadow-md">
-                <img
-                  src="/images/edgard-familias-felices.jpg"
-                  alt="Edgard Cuyubamba junto a madres y familias peruanas"
-                  className="aspect-[3/4] w-full object-cover object-top"
-                />
-              </div>
-              <div className="overflow-hidden rounded-2xl bg-[#061830] shadow-md">
-                <img
-                  src="/images/edgard-mototaxi.jpg"
-                  alt="Edgard Cuyubamba orientando a un trabajador independiente en Lima"
-                  className="aspect-[4/3] w-full object-cover object-center"
-                />
-              </div>
+    <section id="edgard" className="border-t border-[#061830]/10 bg-white py-16 sm:py-22 lg:py-26">
+      <div className="mx-auto max-w-[1260px] px-5 sm:px-8">
+        {/* Editorial Intro Row */}
+        <div className="grid items-end gap-6 lg:grid-cols-12">
+          <div className="lg:col-span-7">
+            <div className="flex items-center gap-3">
+              <span className="h-[1px] w-8 bg-[#C9971C]" />
+              <span className="font-mono-eyebrow text-[11px] font-semibold tracking-[0.2em] text-[#9E7516] uppercase">
+                Conoce al equipo · Con Cuyubamba, todos ganan
+              </span>
             </div>
-
-            <div className="space-y-3.5 pt-6">
-              <div className="overflow-hidden rounded-2xl bg-[#061830] shadow-md">
-                <img
-                  src="/images/edgard-pareja.jpg"
-                  alt="Edgard Cuyubamba revisando documentos legales con una pareja"
-                  className="aspect-[4/3] w-full object-cover object-top"
-                />
-              </div>
-              <div className="overflow-hidden rounded-2xl bg-[#061830] shadow-md">
-                <img
-                  src="/images/edgard-calle.jpg"
-                  alt="Edgard Cuyubamba explicando derechos a una familia peruana"
-                  className="aspect-[3/4] w-full object-cover object-top"
-                />
-              </div>
-            </div>
-          </div>
-
-          {/* Right: Human Story & Real Commitments */}
-          <div className="lg:col-span-6">
-            <span className="font-mono-eyebrow text-[11px] font-semibold tracking-[0.18em] text-[#A87D16] uppercase">
-              Abogados cercanos · Con Cuyubamba, todos ganan
-            </span>
-
-            <h2 className="font-serif-editorial mt-3 text-[clamp(32px,3.8vw,50px)] leading-[1.06] font-semibold text-[#061830]">
-              No somos un estudio lejano: estamos del lado de las familias peruanas.
+            <h2 className="font-serif-editorial mt-3 text-[clamp(32px,4vw,52px)] leading-[1.04] font-semibold text-[#061830]">
+              Abogados en la calle, cerca de la gente y presentes en todo el Perú.
             </h2>
+          </div>
 
-            <p className="mt-4 text-[15.5px] leading-[1.7] text-[#4B596E]">
-              Sabemos que enfrentar una demanda de alimentos, una herencia trabada o un problema con
-              una propiedad genera estrés. Por eso{' '}
-              <strong className="font-semibold text-[#061830]">{FIRM_CONFIG.founder}</strong> y el
-              equipo de <strong className="font-semibold text-[#061830]">Cuyubamba Legal</strong>{' '}
-              te explican todo en español claro, sin letras pequeñas y con seguimiento real por
-              WhatsApp.
+          <div className="lg:col-span-5">
+            <p className="text-[15px] leading-[1.7] text-[#4A586D]">
+              <strong className="font-semibold text-[#061830]">{FIRM_CONFIG.founder}</strong> lidera{' '}
+              <strong className="font-semibold text-[#061830]">Cuyubamba Legal</strong> con una
+              regla simple: hablar claro, cobrar justo y defender cada expediente como si fuera de
+              nuestra propia familia.
             </p>
+          </div>
+        </div>
 
-            <div className="mt-7 space-y-4">
-              <div className="flex items-start gap-3.5 rounded-xl border border-[#061830]/10 bg-[#F7F6F2] p-4">
-                <Scale className="mt-0.5 h-5 w-5 shrink-0 text-[#C59624]" />
-                <div>
-                  <h3 className="text-sm font-bold text-[#061830]">
-                    Te decimos la verdad desde el primer día
-                  </h3>
-                  <p className="mt-1 text-xs leading-relaxed text-[#4B596E]">
-                    Evaluamos si tu caso procede, qué documentos necesitas y cuánto tarda realmente
-                    antes de que gastes un sol.
-                  </p>
-                </div>
+        {/* Properly Framed 3-Column Portrait Magazine Spread (Zero Cropped Faces!) */}
+        <div className="mt-10 grid gap-5 md:grid-cols-3">
+          {GALLERY.map((photo) => (
+            <figure
+              key={photo.src}
+              className="group relative overflow-hidden rounded-2xl bg-[#061830] shadow-[0_18px_45px_rgba(6,24,48,0.12)]"
+            >
+              <div className="aspect-[4/5] w-full overflow-hidden">
+                <img
+                  src={photo.src}
+                  alt={photo.alt}
+                  className={`editorial-photo h-full w-full object-cover ${photo.position}`}
+                />
               </div>
+              <div className="absolute inset-0 bg-gradient-to-t from-[#061830]/90 via-[#061830]/20 to-transparent" />
+              <figcaption className="absolute inset-x-0 bottom-0 p-6 text-white">
+                <span className="font-mono-eyebrow text-[10px] font-semibold tracking-[0.18em] text-[#E4BA4A] uppercase">
+                  {photo.label}
+                </span>
+                <p className="mt-1 text-sm leading-snug font-medium text-white/95">
+                  {photo.caption}
+                </p>
+              </figcaption>
+            </figure>
+          ))}
+        </div>
 
-              <div className="flex items-start gap-3.5 rounded-xl border border-[#061830]/10 bg-[#F7F6F2] p-4">
-                <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-[#C59624]" />
-                <div>
-                  <h3 className="text-sm font-bold text-[#061830]">
-                    Atención en Lima y las 25 regiones del Perú
-                  </h3>
-                  <p className="mt-1 text-xs leading-relaxed text-[#4B596E]">
-                    Trabajamos con Mesa de Partes Electrónica (SINOE) del Poder Judicial, notarías y
-                    SUNARP para acompañarte estés donde estés.
-                  </p>
-                </div>
-              </div>
-
-              <div className="flex items-start gap-3.5 rounded-xl border border-[#061830]/10 bg-[#F7F6F2] p-4">
-                <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-[#188F49]" />
-                <div>
-                  <h3 className="text-sm font-bold text-[#061830]">
-                    Comunicación directa por WhatsApp ({FIRM_CONFIG.whatsappDisplay})
-                  </h3>
-                  <p className="mt-1 text-xs leading-relaxed text-[#4B596E]">
-                    Sin centralitas telefónicas ni citas perdidas. Envías tu ficha y recibes
-                    orientación directa el mismo día.
-                  </p>
-                </div>
-              </div>
+        {/* 3 Concrete Pillars + Direct WhatsApp CTA */}
+        <div className="mt-10 grid gap-5 border-t border-[#061830]/10 pt-8 md:grid-cols-3">
+          <div className="flex items-start gap-3.5">
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#F6F4EF] text-[#9E7516]">
+              <Scale className="h-5 w-5" />
             </div>
-
-            <div className="mt-7">
-              <a
-                href={directWa}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2.5 rounded-xl bg-[#061830] px-6 py-3.5 text-sm font-bold text-white transition-colors hover:bg-[#0C2342]"
-              >
-                <MessageCircle className="h-4 w-4 text-[#DEB545]" />
-                Hablar ahora con Edgard Cuyubamba
-              </a>
+            <div>
+              <h3 className="text-sm font-bold text-[#061830]">Diagnóstico honesto</h3>
+              <p className="mt-1 text-xs leading-relaxed text-[#4A586D]">
+                Te decimos si tu caso procede, qué pruebas necesitas y cuánto tarda realmente antes
+                de iniciar.
+              </p>
             </div>
           </div>
+
+          <div className="flex items-start gap-3.5">
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#F6F4EF] text-[#9E7516]">
+              <MapPin className="h-5 w-5" />
+            </div>
+            <div>
+              <h3 className="text-sm font-bold text-[#061830]">25 regiones vía SINOE</h3>
+              <p className="mt-1 text-xs leading-relaxed text-[#4A586D]">
+                Presentamos demandas electrónicas, cartas notariales y trámites en SUNARP en todo
+                el Perú.
+              </p>
+            </div>
+          </div>
+
+          <div className="flex items-start gap-3.5">
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#F6F4EF] text-[#188F49]">
+              <ShieldCheck className="h-5 w-5" />
+            </div>
+            <div>
+              <h3 className="text-sm font-bold text-[#061830]">Seguimiento directo</h3>
+              <p className="mt-1 text-xs leading-relaxed text-[#4A586D]">
+                Comunicación directa por WhatsApp ({FIRM_CONFIG.whatsappDisplay}) en cada avance de
+                tu expediente.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div className="mt-8 flex justify-start">
+          <a
+            href={directWa}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group inline-flex items-center gap-2.5 rounded-xl bg-[#061830] px-6 py-3.5 text-sm font-bold text-white transition-colors hover:bg-[#0B2242]"
+          >
+            <MessageCircle className="h-4 w-4 text-[#E4BA4A]" />
+            Conversar directamente con Edgard Cuyubamba
+            <ArrowRight className="h-4 w-4 text-[#E4BA4A] transition-transform group-hover:translate-x-0.5" />
+          </a>
         </div>
       </div>
     </section>

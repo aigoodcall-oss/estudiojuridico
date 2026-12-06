@@ -2,20 +2,19 @@
 
 :root {
   --navy: #061830;
-  --navy-2: #0c2342;
-  --navy-3: #132f55;
-  --stone: #f7f6f2;
-  --stone-2: #eeece5;
+  --navy-2: #0b2242;
+  --navy-3: #122e56;
+  --stone: #f6f4ef;
+  --stone-2: #ece8df;
   --paper: #ffffff;
-  --ink: #0c1829;
-  --ink-2: #4b596e;
-  --gold: #c59624;
-  --gold-bright: #deb545;
-  --line-dark: rgba(6, 24, 48, 0.12);
-  --line-light: rgba(247, 246, 242, 0.14);
+  --ink: #0a1628;
+  --ink-2: #4a586d;
+  --gold: #c9971c;
+  --gold-bright: #e4ba4a;
   --serif: 'Cormorant Garamond', Georgia, serif;
   --sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
   --mono: 'JetBrains Mono', ui-monospace, monospace;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @layer base {
@@ -35,13 +34,76 @@
   }
 }
 
-/* Subtle architectural stone grain */
-body::before {
-  content: '';
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 9998;
-  opacity: 0.022;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+/* Custom Bespoke Range Slider */
+input[type='range'].legal-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 6px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #061830 0%, #c9971c 100%);
+  outline: none;
+}
+
+input[type='range'].legal-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 3px solid #061830;
+  box-shadow: 0 4px 14px rgba(6, 24, 48, 0.28);
+  cursor: pointer;
+  transition: transform 0.18s var(--ease), border-color 0.18s;
+}
+
+input[type='range'].legal-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.14);
+  border-color: #c9971c;
+}
+
+input[type='range'].legal-slider::-moz-range-thumb {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 3px solid #061830;
+  box-shadow: 0 4px 14px rgba(6, 24, 48, 0.28);
+  cursor: pointer;
+}
+
+/* Editorial Photo Grading */
+.editorial-photo {
+  filter: contrast(1.04) saturate(0.92);
+  transition: transform 0.8s var(--ease), filter 0.5s var(--ease);
+}
+
+.group:hover .editorial-photo {
+  transform: scale(1.04);
+  filter: contrast(1.06) saturate(1);
+}
+
+/* Smooth Entrance */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: fadeUp 0.8s var(--ease) both;
+}
+
+.animate-fade-up-d1 {
+  animation: fadeUp 0.8s 0.1s var(--ease) both;
+}
+
+.animate-fade-up-d2 {
+  animation: fadeUp 0.8s 0.2s var(--ease) both;
 }

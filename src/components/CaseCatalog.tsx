@@ -1,4 +1,4 @@
-import { ArrowRight, Check, FileCheck2, Search } from 'lucide-react';
+import { ArrowRight, CheckCircle2, Clock, FileCheck2, Scale, Search } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { CASE_CATEGORIES, CaseCategory, LEGAL_CASES, LegalCase } from '../data/cases';
 
@@ -73,6 +73,7 @@ export function CaseCatalog({
   onSelectCase,
 }: CaseCatalogProps) {
   const [activeCategory, setActiveCategory] = useState<'Todos' | CaseCategory>('Todos');
+  const [previewCaseId, setPreviewCaseId] = useState<string>(selectedCaseId);
 
   const filteredCases = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
@@ -87,33 +88,50 @@ export function CaseCatalog({
     });
   }, [activeCategory, searchQuery]);
 
+  const activePreviewCase = useMemo(() => {
+    return (
+      filteredCases.find((c) => c.id === previewCaseId) ||
+      filteredCases[0] ||
+      LEGAL_CASES[0]
+    );
+  }, [filteredCases, previewCaseId]);
+
+  const activeReqs = CASE_REQUIREMENTS[activePreviewCase.id] || [];
+
   return (
-    <section id="casos" className="bg-[#F7F6F2] py-16 lg:py-22">
-      <div className="mx-auto max-w-[1240px] px-5 sm:px-8">
+    <section
+      id="casos"
+      className="border-t border-[#061830]/10 bg-[#F6F4EF] py-16 sm:py-22 lg:py-26"
+    >
+      <div className="mx-auto max-w-[1260px] px-5 sm:px-8">
+        {/* Header */}
         <div className="flex flex-col justify-between gap-5 lg:flex-row lg:items-end">
           <div>
-            <span className="font-mono-eyebrow text-[11px] font-semibold tracking-[0.18em] text-[#A87D16] uppercase">
-              Buscador de casos y requisitos · Perú
-            </span>
-            <h2 className="font-serif-editorial mt-2 text-[clamp(30px,3.8vw,48px)] leading-[1.06] font-semibold text-[#061830]">
-              Elige tu caso y revisa qué necesitas para empezar
+            <div className="flex items-center gap-3">
+              <span className="h-[1px] w-8 bg-[#C9971C]" />
+              <span className="font-mono-eyebrow text-[11px] font-semibold tracking-[0.18em] text-[#9E7516] uppercase">
+                Explorador de Casos y Requisitos · Perú
+              </span>
+            </div>
+            <h2 className="font-serif-editorial mt-3 text-[clamp(32px,3.8vw,50px)] leading-[1.05] font-semibold text-[#061830]">
+              Elige tu caso y revisa qué necesitas hoy
             </h2>
           </div>
 
           <div className="relative w-full lg:w-[340px]">
-            <Search className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[#4B596E]" />
+            <Search className="pointer-events-none absolute top-1/2 left-4 h-4 w-4 -translate-y-1/2 text-[#4A586D]" />
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => onSearchQueryChange(e.target.value)}
               placeholder="Filtrar: alimentos, herencia, minuta..."
-              className="w-full rounded-xl border border-[#061830]/15 bg-white py-2.5 pr-4 pl-10 text-sm text-[#061830] placeholder:text-[#7A879A] focus:border-[#061830] focus:outline-none"
+              className="w-full rounded-xl border border-[#061830]/15 bg-white py-3 pr-4 pl-11 text-sm font-medium text-[#061830] placeholder:text-[#7A879A] focus:border-[#061830] focus:outline-none"
             />
           </div>
         </div>
 
-        {/* Category Filter Pills */}
-        <div className="mt-6 flex flex-wrap gap-2">
+        {/* Clean Underline Category Tabs */}
+        <div className="mt-7 flex flex-wrap gap-x-6 gap-y-2 border-b border-[#061830]/12">
           {CASE_CATEGORIES.map((category) => {
             const isActive = activeCategory === category;
             return (
@@ -121,10 +139,10 @@ export function CaseCatalog({
                 key={category}
                 type="button"
                 onClick={() => setActiveCategory(category)}
-                className={`cursor-pointer rounded-lg px-3.5 py-2 text-xs font-bold transition-colors ${
+                className={`cursor-pointer border-b-2 pb-3 text-[13px] font-bold transition-colors ${
                   isActive
-                    ? 'bg-[#061830] text-white'
-                    : 'border border-[#061830]/12 bg-white text-[#334155] hover:border-[#061830] hover:text-[#061830]'
+                    ? 'border-[#C9971C] text-[#061830]'
+                    : 'border-transparent text-[#64748B] hover:text-[#061830]'
                 }`}
               >
                 {category}
@@ -133,90 +151,139 @@ export function CaseCatalog({
           })}
         </div>
 
-        {/* Cases Grid */}
+        {/* Master-Detail Split Explorer */}
         {filteredCases.length > 0 ? (
-          <div className="mt-7 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {filteredCases.map((item) => {
-              const isSelected = item.id === selectedCaseId;
-              const reqs = CASE_REQUIREMENTS[item.id] || [];
-              return (
-                <article
-                  key={item.id}
-                  onClick={() => onSelectCase(item)}
-                  className={`group flex cursor-pointer flex-col justify-between rounded-2xl border p-6 transition-all duration-200 ${
-                    isSelected
-                      ? 'border-[#061830] bg-white shadow-[0_16px_38px_rgba(6,24,48,0.12)] ring-2 ring-[#C59624]/40'
-                      : 'border-[#061830]/10 bg-white hover:-translate-y-0.5 hover:border-[#061830]/35 hover:shadow-[0_12px_28px_rgba(6,24,48,0.08)]'
-                  }`}
-                >
-                  <div>
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="font-mono-eyebrow text-[10.5px] font-semibold tracking-[0.14em] text-[#A87D16] uppercase">
-                        {item.category}
-                      </span>
-                      {item.badge && (
-                        <span className="rounded-md bg-[#061830] px-2 py-0.5 text-[10px] font-bold text-[#DEB545]">
-                          {item.badge}
+          <div className="mt-8 grid items-start gap-7 lg:grid-cols-12">
+            {/* Left: Crisp Compact Case Selector List */}
+            <div className="grid gap-3 sm:grid-cols-2 lg:col-span-7">
+              {filteredCases.map((item) => {
+                const isPreview = item.id === activePreviewCase.id;
+                return (
+                  <button
+                    key={item.id}
+                    type="button"
+                    onClick={() => setPreviewCaseId(item.id)}
+                    onDoubleClick={() => onSelectCase(item)}
+                    className={`group flex cursor-pointer flex-col justify-between rounded-xl border p-4.5 text-left transition-all duration-200 ${
+                      isPreview
+                        ? 'border-[#061830] bg-[#061830] text-white shadow-[0_14px_32px_rgba(6,24,48,0.18)]'
+                        : 'border-[#061830]/10 bg-white text-[#061830] hover:border-[#C9971C] hover:shadow-sm'
+                    }`}
+                  >
+                    <div>
+                      <div className="flex items-center justify-between gap-2">
+                        <span
+                          className={`font-mono-eyebrow text-[10px] font-semibold tracking-[0.14em] uppercase ${
+                            isPreview ? 'text-[#E4BA4A]' : 'text-[#9E7516]'
+                          }`}
+                        >
+                          {item.category}
                         </span>
-                      )}
+                        {item.badge && (
+                          <span
+                            className={`rounded px-1.5 py-0.5 text-[9.5px] font-bold uppercase ${
+                              isPreview
+                                ? 'bg-[#E4BA4A]/20 text-[#E4BA4A]'
+                                : 'bg-[#F6F4EF] text-[#061830]'
+                            }`}
+                          >
+                            {item.badge}
+                          </span>
+                        )}
+                      </div>
+                      <h3
+                        className={`font-serif-editorial mt-1.5 text-[21px] leading-snug font-semibold ${
+                          isPreview ? 'text-white' : 'text-[#061830]'
+                        }`}
+                      >
+                        {item.shortTitle}
+                      </h3>
                     </div>
 
-                    <h3 className="font-serif-editorial mt-3 text-[24px] leading-snug font-semibold text-[#061830]">
-                      {item.title}
-                    </h3>
+                    <div
+                      className={`mt-3 flex items-center justify-between border-t pt-2.5 text-[11px] ${
+                        isPreview
+                          ? 'border-white/12 text-white/75'
+                          : 'border-[#061830]/8 text-[#64748B]'
+                      }`}
+                    >
+                      <span>{item.estimatedTime}</span>
+                      <ArrowRight
+                        className={`h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 ${
+                          isPreview ? 'text-[#E4BA4A]' : 'text-[#061830]'
+                        }`}
+                      />
+                    </div>
+                  </button>
+                );
+              })}
+            </div>
 
-                    <p className="mt-2 text-[13.5px] leading-relaxed text-[#4B596E]">
-                      {item.summary}
-                    </p>
+            {/* Right: Sticky Live Legal Case Dossier */}
+            <aside className="rounded-2xl border border-[#061830]/12 bg-white p-6 shadow-[0_22px_55px_rgba(6,24,48,0.09)] sm:p-8 lg:sticky lg:top-24 lg:col-span-5">
+              <div className="flex items-center justify-between">
+                <span className="font-mono-eyebrow text-[10.5px] font-semibold tracking-[0.16em] text-[#9E7516] uppercase">
+                  Ficha del trámite · {activePreviewCase.category}
+                </span>
+                <span className="inline-flex items-center gap-1 rounded-full bg-[#F6F4EF] px-2.5 py-1 text-[11px] font-semibold text-[#061830]">
+                  <Clock className="h-3 w-3 text-[#C9971C]" />
+                  {activePreviewCase.estimatedTime}
+                </span>
+              </div>
 
-                    {/* Real Requirements Checklist */}
-                    {reqs.length > 0 && (
-                      <div className="mt-4 rounded-xl bg-[#F7F6F2] p-3.5">
-                        <p className="flex items-center gap-1.5 text-[11px] font-bold text-[#061830]">
-                          <FileCheck2 className="h-3.5 w-3.5 text-[#C59624]" />
-                          Requisitos básicos:
-                        </p>
-                        <ul className="mt-1.5 space-y-1 text-[12px] text-[#4B596E]">
-                          {reqs.map((r) => (
-                            <li key={r} className="flex items-start gap-1.5">
-                              <span className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-[#C59624]" />
-                              <span>{r}</span>
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
-                    )}
-                  </div>
+              <h3 className="font-serif-editorial mt-3 text-3xl leading-tight font-semibold text-[#061830]">
+                {activePreviewCase.title}
+              </h3>
 
-                  <div className="mt-5 flex items-center justify-between border-t border-[#061830]/10 pt-4">
-                    <span className="text-[11.5px] font-medium text-[#64748B]">
-                      {item.estimatedTime}
-                    </span>
-                    <span className="inline-flex items-center gap-1 text-xs font-bold text-[#061830] group-hover:text-[#A87D16]">
-                      {isSelected ? (
-                        <>
-                          <Check className="h-4 w-4 text-[#188F49]" />
-                          Seleccionado
-                        </>
-                      ) : (
-                        <>
-                          Iniciar caso
-                          <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
-                        </>
-                      )}
-                    </span>
-                  </div>
-                </article>
-              );
-            })}
+              <p className="mt-3 text-sm leading-relaxed text-[#4A586D]">
+                {activePreviewCase.summary}
+              </p>
+
+              {/* Legal Basis */}
+              <div className="mt-5 flex items-start gap-2.5 rounded-xl border border-[#C9971C]/30 bg-[#FBF8F0] p-3.5">
+                <Scale className="mt-0.5 h-4 w-4 shrink-0 text-[#9E7516]" />
+                <p className="text-xs leading-relaxed font-medium text-[#061830]">
+                  {activePreviewCase.legalNote}
+                </p>
+              </div>
+
+              {/* Requirements Checklist */}
+              <div className="mt-5">
+                <p className="flex items-center gap-1.5 text-xs font-bold tracking-wider text-[#061830] uppercase">
+                  <FileCheck2 className="h-4 w-4 text-[#C9971C]" />
+                  Requisitos básicos en el Perú
+                </p>
+                <ul className="mt-3 space-y-2.5">
+                  {activeReqs.map((req) => (
+                    <li
+                      key={req}
+                      className="flex items-start gap-2.5 text-sm text-[#334155]"
+                    >
+                      <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#188F49]" />
+                      <span>{req}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              {/* Action CTA */}
+              <button
+                type="button"
+                onClick={() => onSelectCase(activePreviewCase)}
+                className="mt-7 flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#061830] px-6 py-4 text-sm font-bold text-white shadow-lg shadow-[#061830]/20 transition-all hover:bg-[#0B2242]"
+              >
+                Iniciar este caso en el formulario
+                <ArrowRight className="h-4 w-4 text-[#E4BA4A]" />
+              </button>
+            </aside>
           </div>
         ) : (
-          <div className="mt-7 rounded-2xl border border-dashed border-[#061830]/20 bg-white p-10 text-center">
+          <div className="mt-8 rounded-2xl border border-dashed border-[#061830]/20 bg-white p-10 text-center">
             <p className="font-serif-editorial text-2xl font-semibold text-[#061830]">
               No encontramos ese término exacto
             </p>
-            <p className="mt-2 text-sm text-[#4B596E]">
-              Igual podemos ayudarte. Abre el formulario personalizado y cuéntanos por WhatsApp.
+            <p className="mt-2 text-sm text-[#4A586D]">
+              Igual podemos ayudarte. Abre el formulario personalizado y cuéntanos tu caso.
             </p>
             <button
               type="button"
@@ -228,7 +295,7 @@ export function CaseCatalog({
               className="mt-4 inline-flex cursor-pointer items-center gap-2 rounded-xl bg-[#061830] px-5 py-3 text-xs font-bold text-white"
             >
               Abrir consulta personalizada
-              <ArrowRight className="h-4 w-4 text-[#DEB545]" />
+              <ArrowRight className="h-4 w-4 text-[#E4BA4A]" />
             </button>
           </div>
         )}
