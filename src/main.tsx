@@ -3,9 +3,8 @@ import { createRoot } from 'react-dom/client';
 import { App } from './App';
 import './index.css';
 
-// Propuestas de color: ?tema=a | b | c  (por defecto "a")
-const tema = new URLSearchParams(window.location.search).get('tema');
-document.documentElement.dataset.tema = tema === 'b' || tema === 'c' ? tema : 'a';
+// Tema elegido: A (foto de fondo). Las propuestas B y C siguen en index.css por si se quieren revisar.
+document.documentElement.dataset.tema = 'a';
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
