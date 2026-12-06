@@ -46,9 +46,9 @@ function waFor(c: LegalCase) {
 
 export function Services({ onOpenCalculator }: ServicesProps) {
   return (
-    <section id="servicios" className="scroll-mt-20 bg-[var(--mist)] py-14 sm:py-20">
+    <section id="servicios" className="scroll-mt-20 bg-[var(--section)] py-14 sm:py-20">
       <div className="mx-auto max-w-[1200px] px-4 sm:px-6">
-        <div className="max-w-[640px]">
+        <div className="reveal-up max-w-[640px]">
           <h2 className="font-serif-editorial text-[clamp(34px,4.4vw,52px)] leading-[1.02] font-semibold text-[var(--ink)]">
             ¿En qué te ayudamos?
           </h2>
@@ -57,22 +57,22 @@ export function Services({ onOpenCalculator }: ServicesProps) {
           </p>
         </div>
 
-        <ul className="mt-9 grid gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3">
-          {LEGAL_CASES.map((c) => {
+        <ul className="stagger mt-9 grid gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3">
+          {LEGAL_CASES.map((c, i) => {
             const meta = META[c.id] ?? { icon: CircleHelp, line: c.summary };
             const Icon = meta.icon;
             const isAlimentos = c.id === 'demanda-alimentos';
             return (
-              <li key={c.id} className="flex flex-col">
+              <li key={c.id} className="flex flex-col" style={{ ['--i' as string]: i }}>
                 <a
                   href={waFor(c)}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className={`group flex flex-1 items-center gap-4 bg-white p-4 shadow-[0_2px_6px_rgba(6,24,48,0.06)] ring-1 ring-[var(--line)] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_16px_34px_rgba(6,24,48,0.12)] hover:ring-[var(--navy)] sm:p-5 ${
+                  className={`group flex flex-1 items-center gap-4 bg-white p-4 shadow-[0_2px_6px_rgba(6,24,48,0.06)] ring-1 ring-[var(--line)] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_16px_34px_rgba(6,24,48,0.12)] hover:ring-[var(--accent)] sm:p-5 ${
                     isAlimentos ? 'rounded-t-2xl' : 'rounded-2xl'
                   }`}
                 >
-                  <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[var(--navy)] text-white">
+                  <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[var(--icon-bg)] text-[var(--icon-fg)] transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-6">
                     <Icon className="h-6 w-6" strokeWidth={1.8} />
                   </span>
                   <span className="min-w-0 flex-1">
@@ -81,13 +81,13 @@ export function Services({ onOpenCalculator }: ServicesProps) {
                       {meta.line}
                     </span>
                   </span>
-                  <ArrowRight className="h-5 w-5 shrink-0 text-[var(--ink)] transition-transform group-hover:translate-x-1" />
+                  <ArrowRight className="h-5 w-5 shrink-0 text-[var(--accent)] transition-transform duration-300 group-hover:translate-x-1.5" />
                 </a>
                 {isAlimentos && (
                   <button
                     type="button"
                     onClick={onOpenCalculator}
-                    className="flex cursor-pointer items-center justify-center gap-2 rounded-b-2xl bg-[var(--navy)] px-4 py-2.5 text-[13px] font-bold text-white transition-colors hover:bg-[var(--navy-3)]"
+                    className="flex cursor-pointer items-center justify-center gap-2 rounded-b-2xl bg-[var(--accent)] px-4 py-2.5 text-[13px] font-bold text-white transition-opacity hover:opacity-90"
                   >
                     <Calculator className="h-4 w-4" />
                     Calcula cuánto te corresponde

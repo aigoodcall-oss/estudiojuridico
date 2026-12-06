@@ -7,7 +7,7 @@ export function FaqSection() {
 
   return (
     <section id="preguntas" className="scroll-mt-20 bg-white py-14 sm:py-20">
-      <div className="mx-auto max-w-[820px] px-4 sm:px-6">
+      <div className="reveal-up mx-auto max-w-[820px] px-4 sm:px-6">
         <h2 className="font-serif-editorial text-[clamp(30px,4vw,44px)] leading-[1.05] font-semibold text-[var(--ink)]">
           Preguntas frecuentes
         </h2>

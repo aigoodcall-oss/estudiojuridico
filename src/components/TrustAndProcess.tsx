@@ -13,12 +13,12 @@ export function TrustAndProcess() {
   );
 
   return (
-    <section id="edgard" className="scroll-mt-20 bg-[var(--mist)] py-14 sm:py-20">
+    <section id="edgard" className="scroll-mt-20 bg-[var(--section)] py-14 sm:py-20">
       <div className="mx-auto grid max-w-[1200px] items-center gap-8 px-4 sm:px-6 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:gap-12">
         <img
           src="/images/edgard-familias-felices.jpg"
           alt="Edgard Cuyubamba con familias que atendió"
-          className="aspect-[4/3] w-full rounded-2xl object-cover object-[50%_20%] md:aspect-[4/5]"
+          className="reveal-up aspect-[4/3] w-full rounded-2xl object-cover object-[50%_20%] md:aspect-[4/5]"
         />
 
         <div>
@@ -34,7 +34,7 @@ export function TrustAndProcess() {
           <ul className="mt-6 space-y-4">
             {POINTS.map((p) => (
               <li key={p.t} className="flex gap-3">
-                <span className="mt-1.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[var(--navy)] text-[11px] font-bold text-white">✓</span>
+                <span className="mt-1.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[var(--accent)] text-[11px] font-bold text-white">✓</span>
                 <div>
                   <p className="font-bold text-[var(--ink)]">{p.t}</p>
                   <p className="text-sm leading-relaxed text-[var(--ink-2)]">{p.d}</p>

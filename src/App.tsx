@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { AlimentosCalculator } from './components/AlimentosCalculator';
 import { FaqSection } from './components/FaqSection';
 import { Footer } from './components/Footer';
@@ -16,6 +16,27 @@ import { TrustAndProcess } from './components/TrustAndProcess';
  */
 export function App() {
   const [calcOpen, setCalcOpen] = useState(false);
+
+  // Animaciones al hacer scroll: secciones y tarjetas en cascada
+  useEffect(() => {
+    const els = document.querySelectorAll('.reveal-up, .stagger');
+    if (!('IntersectionObserver' in window)) {
+      els.forEach((el) => el.classList.add('is-visible'));
+      return;
+    }
+    const obs = new IntersectionObserver(
+      (entries) =>
+        entries.forEach((e) => {
+          if (e.isIntersecting) {
+            e.target.classList.add('is-visible');
+            obs.unobserve(e.target);
+          }
+        }),
+      { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
+    );
+    els.forEach((el) => obs.observe(el));
+    return () => obs.disconnect();
+  }, []);
 
   return (
     <div className="min-h-screen overflow-x-hidden bg-[var(--ivory)] text-[var(--ink)]">

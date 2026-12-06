@@ -6,7 +6,7 @@ export function Footer() {
 
   return (
     <>
-      <footer className="bg-[var(--navy)] pt-12 pb-24 sm:pb-12">
+      <footer className="bg-[var(--foot-bg)] pt-12 pb-24 sm:pb-12">
         <div className="mx-auto grid max-w-[1200px] gap-6 px-4 text-sm text-white/70 sm:grid-cols-3 sm:px-6">
           <div>
             <p className="font-serif-editorial text-xl font-bold text-white">{FIRM_CONFIG.brandName}</p>
@@ -35,7 +35,7 @@ export function Footer() {
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Escribir por WhatsApp"
-        className="fixed right-4 bottom-4 z-40 inline-flex items-center gap-2 rounded-full bg-[var(--wa)] px-4 py-3 text-sm font-bold text-white shadow-xl transition-transform hover:scale-105 hover:bg-[var(--wa-dark)]"
+        className="wa-pulse fixed right-4 bottom-4 z-40 inline-flex items-center gap-2 rounded-full bg-[var(--wa)] px-4 py-3 text-sm font-bold text-white shadow-xl transition-transform hover:scale-105 hover:bg-[var(--wa-dark)]"
       >
         <MessageCircle className="h-5 w-5" />
         <span className="hidden sm:inline">WhatsApp</span>
