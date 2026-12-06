@@ -52,11 +52,11 @@ export function Footer({ onSelectCase }: FooterProps) {
               </div>
             </div>
 
-            <div className="relative min-h-[260px] lg:col-span-5">
+            <div className="relative h-[280px] sm:h-[340px] lg:col-span-5 lg:h-auto lg:min-h-[360px]">
               <img
                 src="/images/edgard-mototaxi.jpg"
                 alt="Edgard Cuyubamba orientando a un trabajador peruano"
-                className="h-full w-full object-cover object-[50%_25%]"
+                className="absolute inset-0 h-full w-full object-cover object-[50%_28%]"
               />
               <div className="absolute inset-0 bg-gradient-to-r from-[#061830] via-[#061830]/25 to-transparent lg:block hidden" />
               <div className="absolute inset-0 bg-gradient-to-t from-[#061830]/60 via-transparent to-transparent lg:hidden" />

@@ -56,16 +56,16 @@ export function HeroSearch({
         <img
           src="/images/edgard-familia-horizontal.jpg"
           alt="Edgard Cuyubamba orientando a una familia peruana"
-          className="h-full w-full object-cover object-[72%_20%] opacity-55 sm:opacity-65 lg:opacity-75"
+          className="h-full w-full object-cover object-[72%_20%] opacity-85 sm:opacity-90 lg:opacity-95"
         />
         <div
           className="absolute inset-0"
           style={{
             background:
-              'linear-gradient(96deg, #061830 0%, rgba(6, 24, 48, 0.94) 40%, rgba(6, 24, 48, 0.62) 68%, rgba(6, 24, 48, 0.28) 100%)',
+              'linear-gradient(95deg, #061830 0%, rgba(6, 24, 48, 0.94) 38%, rgba(6, 24, 48, 0.56) 62%, rgba(6, 24, 48, 0.14) 100%)',
           }}
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#061830] via-transparent to-[#061830]/40" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#061830]/95 via-transparent to-[#061830]/35" />
       </div>
 
       {/* Main Hero Content */}
