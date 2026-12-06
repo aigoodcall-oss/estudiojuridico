@@ -6,7 +6,9 @@
   --navy-3: #123361;
   --surface: #f8fafc;
   --ivory: #ffffff;
-  --mist: #f3f5f8;
+  --mist: #e9eef5;
+  --wa: #1fa855;
+  --wa-dark: #178a45;
   --paper: #ffffff;
   --ink: #061830;
   --ink-2: #3e4c60;
@@ -197,6 +199,26 @@ input[type='range'].legal-slider::-moz-range-thumb {
 .btn-primary:hover {
   transform: translateY(-1px);
   background: var(--navy-3);
+}
+
+/* WhatsApp: verde de WhatsApp, solo para acciones que abren WhatsApp */
+.btn-wa {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  border-radius: 0.85rem;
+  background: var(--wa);
+  color: #fff;
+  font-weight: 800;
+  box-shadow: 0 12px 30px rgba(31, 168, 85, 0.35);
+  transition: transform 0.2s var(--ease), background-color 0.2s, box-shadow 0.2s;
+}
+
+.btn-wa:hover {
+  transform: translateY(-2px);
+  background: var(--wa-dark);
+  box-shadow: 0 16px 36px rgba(31, 168, 85, 0.42);
 }
 
 .btn-navy {

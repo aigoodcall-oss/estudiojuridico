@@ -6,7 +6,7 @@ export function FaqSection() {
   const wa = buildWhatsAppUrl(`Hola ${FIRM_CONFIG.brandName}, tengo una duda legal: `);
 
   return (
-    <section id="preguntas" className="scroll-mt-24 border-t border-[var(--line)] py-12 sm:py-16">
+    <section id="preguntas" className="scroll-mt-20 bg-white py-14 sm:py-20">
       <div className="mx-auto max-w-[820px] px-4 sm:px-6">
         <h2 className="font-serif-editorial text-[clamp(30px,4vw,44px)] leading-[1.05] font-semibold text-[var(--ink)]">
           Preguntas frecuentes
@@ -34,7 +34,7 @@ export function FaqSection() {
             href={wa}
             target="_blank"
             rel="noopener noreferrer"
-            className="btn-primary w-full px-5 py-3 text-sm sm:w-auto"
+            className="btn-wa w-full px-5 py-3 text-sm sm:w-auto"
           >
             <MessageCircle className="h-4 w-4" />
             Preguntar por WhatsApp

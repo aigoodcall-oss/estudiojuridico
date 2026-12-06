@@ -157,7 +157,7 @@ export function AlimentosCalculator({ onClose }: AlimentosCalculatorProps) {
           </p>
         </div>
 
-        <a href={wa} target="_blank" rel="noopener noreferrer" className="btn-primary mt-5 w-full px-6 py-4 text-[15px]">
+        <a href={wa} target="_blank" rel="noopener noreferrer" className="btn-wa mt-5 w-full px-6 py-4 text-[15px]">
           <MessageCircle className="h-5 w-5" />
           Iniciar mi demanda por WhatsApp
         </a>

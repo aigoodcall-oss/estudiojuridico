@@ -13,7 +13,7 @@ export function TrustAndProcess() {
   );
 
   return (
-    <section id="edgard" className="scroll-mt-24 border-t border-[var(--line)] py-12 sm:py-16">
+    <section id="edgard" className="scroll-mt-20 bg-[var(--mist)] py-14 sm:py-20">
       <div className="mx-auto grid max-w-[1200px] items-center gap-8 px-4 sm:px-6 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:gap-12">
         <img
           src="/images/edgard-familias-felices.jpg"
@@ -34,7 +34,7 @@ export function TrustAndProcess() {
           <ul className="mt-6 space-y-4">
             {POINTS.map((p) => (
               <li key={p.t} className="flex gap-3">
-                <span className="mt-2 h-2 w-2 shrink-0 rounded-full bg-[var(--ink)]" />
+                <span className="mt-1.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[var(--navy)] text-[11px] font-bold text-white">✓</span>
                 <div>
                   <p className="font-bold text-[var(--ink)]">{p.t}</p>
                   <p className="text-sm leading-relaxed text-[var(--ink-2)]">{p.d}</p>
@@ -47,7 +47,7 @@ export function TrustAndProcess() {
             href={wa}
             target="_blank"
             rel="noopener noreferrer"
-            className="btn-primary mt-7 w-full px-6 py-3.5 text-sm sm:w-auto"
+            className="mt-7 inline-flex items-center gap-2 text-[15px] font-bold text-[var(--ink)] underline decoration-2 underline-offset-[6px] hover:text-[var(--navy-3)]"
           >
             <MessageCircle className="h-4 w-4" />
             Hablar con Edgard

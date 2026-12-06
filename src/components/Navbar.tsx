@@ -8,44 +8,33 @@ const LINKS = [
 
 export function Navbar() {
   return (
-    <header className="sticky top-0 z-50 border-b border-[var(--line)] bg-white/90 backdrop-blur-md">
+    <header className="sticky top-0 z-50 border-b border-white/10 bg-[var(--navy)]/95 backdrop-blur-md">
       <div className="mx-auto flex h-16 max-w-[1200px] items-center justify-between gap-3 px-4 sm:h-[72px] sm:px-6">
         <a href="#inicio" className="flex min-w-0 items-center gap-2.5">
           <img
             src="/images/logo-cuyubamba.jpg"
             alt=""
-            className="h-10 w-10 shrink-0 rounded-full border border-[var(--line)] bg-white object-contain p-0.5"
+            className="h-10 w-10 shrink-0 rounded-full bg-white object-contain p-0.5"
           />
-          <span className="font-serif-editorial truncate text-[19px] font-bold text-[var(--ink)] sm:text-[21px]">
+          <span className="font-serif-editorial truncate text-[20px] font-bold text-white sm:text-[22px]">
             {FIRM_CONFIG.brandName}
           </span>
         </a>
 
-        <nav className="hidden items-center gap-7 md:flex">
-          {LINKS.map((l) => (
+        <nav className="flex items-center gap-4 sm:gap-7">
+          {LINKS.map((l, i) => (
             <a
               key={l.href}
               href={l.href}
-              className="text-sm font-semibold text-[var(--ink-2)] transition-colors hover:text-[var(--ink)]"
+              className={`text-[13px] font-semibold text-white/75 transition-colors hover:text-white sm:text-sm ${
+                i > 0 ? 'hidden md:inline' : ''
+              }`}
             >
               {l.label}
             </a>
           ))}
         </nav>
       </div>
-
-      {/* En móvil los 3 accesos van en una fila deslizable bajo el logo */}
-      <nav className="flex gap-5 overflow-x-auto border-t border-[var(--line)] px-4 py-2.5 md:hidden">
-        {LINKS.map((l) => (
-          <a
-            key={l.href}
-            href={l.href}
-            className="shrink-0 text-[13px] font-semibold text-[var(--ink-2)]"
-          >
-            {l.label}
-          </a>
-        ))}
-      </nav>
     </header>
   );
 }
