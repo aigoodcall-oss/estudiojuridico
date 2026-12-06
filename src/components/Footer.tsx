@@ -6,7 +6,7 @@ export function Footer() {
 
   return (
     <>
-      <footer className="border-t border-[var(--line)] bg-[#ebe4d5] pt-10 pb-24 sm:pb-10">
+      <footer className="border-t border-[var(--line)] bg-[var(--mist)] pt-10 pb-24 sm:pb-10">
         <div className="mx-auto grid max-w-[1200px] gap-6 px-4 text-sm text-[var(--ink-2)] sm:grid-cols-3 sm:px-6">
           <div>
             <p className="font-serif-editorial text-xl font-bold text-[var(--ink)]">{FIRM_CONFIG.brandName}</p>
@@ -19,7 +19,7 @@ export function Footer() {
           </div>
           <div>
             <p className="font-semibold text-[var(--ink)]">WhatsApp</p>
-            <a href={wa} target="_blank" rel="noopener noreferrer" className="mt-1 inline-block font-bold text-[var(--ink)] underline decoration-[var(--gold)] decoration-2 underline-offset-4">
+            <a href={wa} target="_blank" rel="noopener noreferrer" className="mt-1 inline-block font-bold text-[var(--ink)] underline decoration-[var(--ink)] decoration-2 underline-offset-4">
               {FIRM_CONFIG.whatsappDisplay}
             </a>
           </div>

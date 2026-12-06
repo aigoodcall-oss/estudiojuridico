@@ -117,7 +117,7 @@ export function Services({ onOpenCalculator }: ServicesProps) {
                 <div className="flex items-center justify-between gap-2 text-xs">
                   <span className="font-semibold text-[var(--muted)]">{c.category}</span>
                   {c.badge && (
-                    <span className="rounded-full bg-[var(--ivory)] px-2.5 py-0.5 font-semibold text-[var(--ink-2)]">
+                    <span className="rounded-full bg-[var(--mist)] px-2.5 py-0.5 font-semibold text-[var(--ink-2)]">
                       {c.badge}
                     </span>
                   )}
@@ -142,7 +142,7 @@ export function Services({ onOpenCalculator }: ServicesProps) {
                     <ul className="mt-2.5 space-y-1.5">
                       {reqs.map((r) => (
                         <li key={r} className="flex gap-2 text-[13px] text-[var(--ink-2)]">
-                          <span className="mt-[7px] h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--gold)]" />
+                          <span className="mt-[7px] h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--ink)]" />
                           {r}
                         </li>
                       ))}
@@ -155,7 +155,7 @@ export function Services({ onOpenCalculator }: ServicesProps) {
                     href={waFor(c)}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="btn-gold w-full px-5 py-3 text-sm"
+                    className="btn-primary w-full px-5 py-3 text-sm"
                   >
                     <MessageCircle className="h-4 w-4" />
                     Consultar este caso

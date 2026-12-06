@@ -1,5 +1,4 @@
-import { MessageCircle } from 'lucide-react';
-import { buildWhatsAppUrl, FIRM_CONFIG } from '../config/firm';
+import { FIRM_CONFIG } from '../config/firm';
 
 const LINKS = [
   { href: '#servicios', label: 'Servicios' },
@@ -8,10 +7,8 @@ const LINKS = [
 ];
 
 export function Navbar() {
-  const wa = buildWhatsAppUrl(`Hola ${FIRM_CONFIG.brandName}, quiero hacer una consulta legal.`);
-
   return (
-    <header className="sticky top-0 z-50 border-b border-[var(--line)] bg-[var(--ivory)]/90 backdrop-blur-md">
+    <header className="sticky top-0 z-50 border-b border-[var(--line)] bg-white/90 backdrop-blur-md">
       <div className="mx-auto flex h-16 max-w-[1200px] items-center justify-between gap-3 px-4 sm:h-[72px] sm:px-6">
         <a href="#inicio" className="flex min-w-0 items-center gap-2.5">
           <img
@@ -35,17 +32,6 @@ export function Navbar() {
             </a>
           ))}
         </nav>
-
-        <a
-          href={wa}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="btn-gold shrink-0 px-4 py-2.5 text-[13px] sm:px-5"
-        >
-          <MessageCircle className="h-4 w-4" />
-          <span className="sm:hidden">Escríbenos</span>
-          <span className="hidden sm:inline">{FIRM_CONFIG.whatsappDisplay}</span>
-        </a>
       </div>
 
       {/* En móvil los 3 accesos van en una fila deslizable bajo el logo */}

@@ -34,7 +34,7 @@ export function TrustAndProcess() {
           <ul className="mt-6 space-y-4">
             {POINTS.map((p) => (
               <li key={p.t} className="flex gap-3">
-                <span className="mt-2 h-2 w-2 shrink-0 rounded-full bg-[var(--gold)]" />
+                <span className="mt-2 h-2 w-2 shrink-0 rounded-full bg-[var(--ink)]" />
                 <div>
                   <p className="font-bold text-[var(--ink)]">{p.t}</p>
                   <p className="text-sm leading-relaxed text-[var(--ink-2)]">{p.d}</p>
@@ -47,7 +47,7 @@ export function TrustAndProcess() {
             href={wa}
             target="_blank"
             rel="noopener noreferrer"
-            className="btn-gold mt-7 w-full px-6 py-3.5 text-sm sm:w-auto"
+            className="btn-primary mt-7 w-full px-6 py-3.5 text-sm sm:w-auto"
           >
             <MessageCircle className="h-4 w-4" />
             Hablar con Edgard

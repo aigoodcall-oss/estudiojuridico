@@ -95,7 +95,7 @@ export function AlimentosCalculator({ onClose }: AlimentosCalculatorProps) {
             type="button"
             onClick={onClose}
             aria-label="Cerrar"
-            className="cursor-pointer rounded-full p-2 text-[var(--ink)] hover:bg-[var(--ivory)]"
+            className="cursor-pointer rounded-full p-2 text-[var(--ink)] hover:bg-[var(--mist)]"
           >
             <X className="h-5 w-5" />
           </button>
@@ -141,7 +141,7 @@ export function AlimentosCalculator({ onClose }: AlimentosCalculatorProps) {
           </div>
         </div>
 
-        <div className="mt-6 rounded-2xl bg-[var(--ivory)] p-5 text-center">
+        <div className="mt-6 rounded-2xl bg-[var(--mist)] p-5 text-center">
           <p className="text-sm text-[var(--ink-2)]">Podrías pedir hasta</p>
           <p className="font-serif-editorial mt-1 text-[44px] leading-none font-bold text-[var(--ink)]">
             S/ {calc.monthly.toLocaleString('es-PE')}
@@ -157,7 +157,7 @@ export function AlimentosCalculator({ onClose }: AlimentosCalculatorProps) {
           </p>
         </div>
 
-        <a href={wa} target="_blank" rel="noopener noreferrer" className="btn-gold mt-5 w-full px-6 py-4 text-[15px]">
+        <a href={wa} target="_blank" rel="noopener noreferrer" className="btn-primary mt-5 w-full px-6 py-4 text-[15px]">
           <MessageCircle className="h-5 w-5" />
           Iniciar mi demanda por WhatsApp
         </a>

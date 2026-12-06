@@ -35,7 +35,7 @@ export function Hero() {
               href={wa}
               target="_blank"
               rel="noopener noreferrer"
-              className="btn-gold btn-sheen px-7 py-4 text-[15px]"
+              className="btn-primary btn-sheen px-7 py-4 text-[15px]"
             >
               <MessageCircle className="h-5 w-5" />
               Consultar por WhatsApp
@@ -74,7 +74,7 @@ export function Hero() {
                 <p className="text-xs text-[var(--muted)]">Fundador</p>
               </div>
               <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[var(--ink)]">
-                <span className="gold-dot-pulse h-2 w-2 rounded-full bg-[var(--gold)]" />
+                <span className="gold-dot-pulse h-2 w-2 rounded-full bg-[var(--ink)]" />
                 Atiende hoy
               </span>
             </figcaption>

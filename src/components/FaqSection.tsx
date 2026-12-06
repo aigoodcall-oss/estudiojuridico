@@ -28,13 +28,13 @@ export function FaqSection() {
           ))}
         </div>
 
-        <div className="mt-6 flex flex-col items-start gap-3 rounded-2xl bg-[var(--paper)] p-5 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-6 flex flex-col items-start gap-3 rounded-2xl bg-[var(--mist)] p-5 sm:flex-row sm:items-center sm:justify-between">
           <p className="text-[15px] font-semibold text-[var(--ink)]">¿No está tu duda? Pregúntanos directo.</p>
           <a
             href={wa}
             target="_blank"
             rel="noopener noreferrer"
-            className="btn-gold w-full px-5 py-3 text-sm sm:w-auto"
+            className="btn-primary w-full px-5 py-3 text-sm sm:w-auto"
           >
             <MessageCircle className="h-4 w-4" />
             Preguntar por WhatsApp
